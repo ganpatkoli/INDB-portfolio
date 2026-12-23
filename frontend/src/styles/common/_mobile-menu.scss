@@ -1,0 +1,539 @@
+@use "../default/color-variable" as *;
+
+/*--------------------------------------------------------------
+  Mobile menu (below 1200px)
+  A full-screen panel that opens as a circle from the toggle, with large
+  headings, a rounded submenu accordion and a contact footer.
+  Markup: components/layout/main-nav.tsx (React). Desktop styles stay in _header.scss.
+
+  Tweak the look from here:
+    --menu-ease      easing of every menu motion
+    --menu-line      colour of the hairlines and outlines
+----------------------------------------------------------------*/
+
+// On desktop the panel wrapper is invisible and the extras are not shown.
+.cs_nav_panel {
+  display: contents;
+}
+
+.cs_nav_extras {
+  display: none;
+}
+
+@media screen and (max-width: 1199px) {
+  :root {
+    --menu-ease: cubic-bezier(0.76, 0, 0.24, 1);
+    --menu-line: rgba(207, 221, 232, 0.14);
+    --menu-gutter: 24px;
+  }
+
+  // Same side padding for the logo row and the panel so their edges line up.
+  .cs-site-navbar .container {
+    padding-left: var(--menu-gutter);
+    padding-right: var(--menu-gutter);
+  }
+
+  // Open state: no page scroll, and the header sheds its own background so the panel shows through.
+  html.cs_menu_lock {
+    overflow: hidden;
+  }
+
+  html.cs_menu_lock .cs-site-navbar {
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  // The panel is dark, so the logo turns white and the toggle light while it is open.
+  html.cs_menu_lock .cs_site_branding img {
+    filter: brightness(0) invert(1);
+  }
+  html.cs_menu_lock .cs_nav .cs_munu_toggle {
+    border-color: var(--menu-line);
+    .cs_munu_label {
+      color: $title-text;
+    }
+  }
+
+  // The logo and the toggle stay on top of the panel.
+  html.cs_menu_lock .cs_main_header_left {
+    position: relative;
+    z-index: 4;
+  }
+
+  /* Toggle: a pill with a label and a mint disc that turns into a cross. */
+  .cs_nav .cs_munu_toggle {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    width: auto;
+    height: 48px;
+    margin: 0;
+    padding: 0 4px 0 20px;
+    border: 1px solid rgba(22, 8, 2, 0.18);
+    border-radius: 999px;
+    background: transparent;
+    color: #160802;
+    transform: translateY(-50%);
+    transition:
+      border-color 0.4s ease,
+      background-color 0.4s ease;
+    -webkit-tap-highlight-color: transparent;
+
+    &:hover,
+    &:focus-visible {
+      border-color: rgba($primary, 0.7);
+      background: transparent;
+    }
+  }
+
+  .cs_nav .cs_munu_toggle .cs_munu_label {
+    min-width: 3.1em;
+    color: #160802;
+    font-family: $font-heading;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    text-align: left;
+  }
+
+  .cs_nav .cs_munu_toggle .cs_munu_icon {
+    position: relative;
+    display: block;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: $primary;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 16px;
+      height: 1.5px;
+      margin-left: -8px;
+      border-radius: 2px;
+      background: $dark;
+      transition: transform 0.5s var(--menu-ease);
+    }
+
+    &::before {
+      transform: translateY(-3.5px);
+    }
+
+    &::after {
+      transform: translateY(3.5px);
+    }
+  }
+
+  .cs_nav .cs_munu_toggle.cs_toggle_active .cs_munu_icon {
+    &::before {
+      transform: rotate(45deg);
+    }
+
+    &::after {
+      transform: rotate(-45deg);
+    }
+  }
+
+  /* Panel */
+  .cs_nav .cs_nav_panel {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    padding: calc(96px + env(safe-area-inset-top, 0px)) var(--menu-gutter)
+      calc(28px + env(safe-area-inset-bottom, 0px));
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background-color: $dark;
+    background-image:
+      radial-gradient(
+        90% 55% at 100% 100%,
+        rgba($focus-bg, 0.85),
+        rgba($focus-bg, 0) 70%
+      ),
+      var(--bg-noise-main);
+    visibility: hidden;
+    pointer-events: none;
+    // The panel grows out of the toggle (top right corner).
+    clip-path: circle(0 at calc(100% - 52px) 40px);
+    transition:
+      clip-path 0.7s var(--menu-ease),
+      visibility 0s linear 0.7s;
+
+    &.is-open {
+      visibility: visible;
+      pointer-events: auto;
+      clip-path: circle(150% at calc(100% - 52px) 40px);
+      transition:
+        clip-path 0.85s var(--menu-ease),
+        visibility 0s;
+    }
+  }
+
+  /* Links */
+  .cs_nav .cs_nav_list {
+    display: block;
+    flex: 0 0 auto;
+    width: auto;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    overflow: visible;
+    text-transform: none;
+    border-top: 1px solid var(--menu-line);
+
+    > li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      border-bottom: 1px solid var(--menu-line);
+      opacity: 0;
+      transform: translateY(26px);
+      transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
+    }
+
+    > li > a,
+    > li > .cs_nav_parent {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: auto;
+      padding: 15px 0;
+      color: $title-text;
+      font-family: $font-heading;
+      font-size: clamp(1.9rem, 8.6vw, 2.9rem);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      text-align: left;
+      text-transform: none;
+      transition: color 0.35s ease;
+
+      &:hover {
+        color: $primary;
+      }
+    }
+
+    // The current page gets a small mint dot after its label.
+    > li > a[aria-current="page"]::after,
+    > li > .cs_nav_parent[aria-current="page"]::after {
+      content: "";
+      flex: none;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: $primary;
+    }
+
+    .cs_nav_plus {
+      display: none;
+    }
+  }
+
+  .cs_nav .cs_nav_panel.is-open .cs_nav_list > li {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.7s ease calc(0.28s + var(--i, 0) * 0.06s),
+      transform 0.9s var(--menu-ease) calc(0.28s + var(--i, 0) * 0.06s);
+  }
+
+  /* Submenu toggle: a round button with a plus that turns into a minus. */
+  .cs_nav .cs_munu_dropdown_toggle {
+    position: relative;
+    display: block;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--menu-line);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transition:
+      border-color 0.35s ease,
+      background-color 0.35s ease;
+    -webkit-tap-highlight-color: transparent;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 14px;
+      height: 1.5px;
+      margin: -0.75px 0 0 -7px;
+      border-radius: 2px;
+      background: $title-text;
+      transition:
+        transform 0.45s var(--menu-ease),
+        background-color 0.35s ease;
+    }
+
+    &::before {
+      transform: rotate(90deg);
+    }
+
+    &:hover {
+      background: rgba($primary, 0.1);
+      border-color: rgba($primary, 0.6);
+    }
+
+    &.active {
+      border-color: $primary;
+      background: $primary;
+
+      &::before,
+      &::after {
+        background: $dark;
+      }
+
+      &::before {
+        transform: rotate(0deg);
+      }
+    }
+  }
+
+  /* Submenu */
+  .cs_nav .cs_nav_list > li > ul {
+    position: static;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr;
+    column-gap: 20px;
+    width: auto;
+    max-height: 0;
+    margin: 0 0 0 4px;
+    padding: 0 0 0 20px;
+    border: 0;
+    border-left: 1px solid rgba($primary, 0.3);
+    background: none;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      max-height 0.6s var(--menu-ease),
+      opacity 0.35s ease,
+      margin 0.6s var(--menu-ease),
+      visibility 0s linear 0.6s;
+
+    a {
+      display: block;
+      padding: 9px 0;
+      color: $body-text;
+      font-size: 17px;
+      line-height: 1.4;
+      text-transform: none;
+      transition:
+        color 0.3s ease,
+        transform 0.4s var(--menu-ease);
+
+      &:hover {
+        color: $primary;
+        transform: translateX(4px);
+      }
+
+      &[aria-current="page"] {
+        color: $primary;
+      }
+    }
+  }
+
+  .cs_nav .cs_nav_list > li.is-open > ul {
+    // About 3.1rem per row, plus room for the vertical padding.
+    max-height: calc(var(--n, 1) * 3.1rem + 1.5rem);
+    margin: 2px 0 20px 4px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    opacity: 1;
+    visibility: visible;
+    transition:
+      max-height 0.7s var(--menu-ease),
+      opacity 0.5s ease 0.1s,
+      margin 0.7s var(--menu-ease),
+      visibility 0s;
+  }
+
+  /* Footer of the panel */
+  .cs_nav .cs_nav_extras {
+    display: block;
+    margin-top: auto;
+    padding-top: 36px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .cs_nav .cs_nav_panel.is-open .cs_nav_extras {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.7s ease calc(0.3s + var(--i, 0) * 0.06s),
+      transform 0.9s var(--menu-ease) calc(0.3s + var(--i, 0) * 0.06s);
+  }
+
+  .cs_nav .cs_nav_cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 60px;
+    padding: 0 12px 0 28px;
+    border-radius: 999px;
+    background: $primary;
+    color: $dark;
+    font-family: $font-heading;
+    font-size: 18px;
+    font-weight: 500;
+    text-transform: none;
+    transition:
+      background-color 0.4s ease,
+      color 0.4s ease;
+
+    span {
+      color: inherit;
+    }
+
+    svg {
+      flex: none;
+      box-sizing: content-box;
+      padding: 11px;
+      border-radius: 50%;
+      background: $dark;
+      color: $primary;
+      transition: transform 0.5s var(--menu-ease);
+    }
+
+    &:hover {
+      background: $title-text;
+      color: $dark;
+
+      svg {
+        transform: rotate(-45deg);
+      }
+    }
+  }
+
+  .cs_nav .cs_nav_contact {
+    display: grid;
+    gap: 4px;
+    margin-top: 28px;
+
+    a {
+      justify-self: start;
+      padding: 4px 0;
+      color: $title-text;
+      font-size: 18px;
+      line-height: 1.4;
+      text-transform: none;
+
+      &:hover {
+        color: $primary;
+      }
+    }
+
+    p {
+      margin: 6px 0 0;
+      color: $body-text;
+      font-size: 15px;
+      line-height: 1.5;
+      text-transform: none;
+    }
+  }
+
+  .cs_nav .cs_nav_socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+
+    a {
+      display: block;
+      padding: 8px 16px;
+      border: 1px solid var(--menu-line);
+      border-radius: 999px;
+      color: $body-text;
+      font-size: 14px;
+      line-height: 1.4;
+      text-transform: none;
+      transition:
+        color 0.3s ease,
+        border-color 0.3s ease,
+        background-color 0.3s ease;
+
+      &:hover {
+        border-color: rgba($primary, 0.7);
+        background: rgba($primary, 0.08);
+        color: $primary;
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 480px) and (max-width: 1199px) {
+  :root {
+    --menu-gutter: 40px;
+  }
+
+  // Wider phones and tablets: submenu links sit in two columns.
+  .cs_nav .cs_nav_list > li > ul {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cs_nav .cs_nav_list > li.is-open > ul {
+    max-height: calc(var(--n, 1) * 1.6rem + 1.5rem);
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+  .cs_nav .cs_nav_panel {
+    padding-top: calc(120px + env(safe-area-inset-top, 0px));
+  }
+
+  .cs_nav .cs_nav_cta {
+    max-width: 420px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs_nav .cs_nav_panel,
+  .cs_nav .cs_nav_panel.is-open,
+  .cs_nav .cs_nav_list > li,
+  .cs_nav .cs_nav_extras,
+  .cs_nav .cs_nav_list > li > ul,
+  .cs_nav .cs_munu_toggle .cs_munu_icon::before,
+  .cs_nav .cs_munu_toggle .cs_munu_icon::after,
+  .cs_nav .cs_munu_dropdown_toggle::before,
+  .cs_nav .cs_munu_dropdown_toggle::after {
+    transition: none !important;
+  }
+
+  .cs_nav .cs_nav_panel {
+    clip-path: none;
+  }
+
+  .cs_nav .cs_nav_panel.is-open .cs_nav_list > li,
+  .cs_nav .cs_nav_panel.is-open .cs_nav_extras {
+    opacity: 1;
+    transform: none;
+  }
+}

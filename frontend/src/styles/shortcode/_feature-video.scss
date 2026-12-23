@@ -1,0 +1,177 @@
+@use "../default/mixins" as *;
+@use "sass:color";
+@use "../default/color-variable" as *;
+
+/*--------------------------------------------------------------
+13__Feature Section Style
+----------------------------------------------------------------*/
+.thumbnail-container {
+  position: relative;
+  min-width: 100%;
+}
+.cs-feature {
+  @include bg-image("/images/background-fixed.webp");
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.feature-content {
+  transition: all 0.4s ease-in-out;
+  h2 {
+    padding-bottom: 1.5rem;
+  }
+  p {
+    padding-bottom: 1.5rem;
+  }
+  a {
+    max-width: 165px;
+  }
+}
+// About page variant: quiet, editorial. A soft fade behind the text instead of a card, a light
+// headline, a short rule, and a text link with an outlined arrow that fills on hover.
+.cs-feature-premium {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba($dark, 0.72) 0%,
+      rgba($dark, 0.35) 45%,
+      transparent 75%
+    );
+  }
+  .feature-content {
+    max-width: 30rem;
+    h2 {
+      margin: 0 0 1.5rem;
+      padding: 0;
+      font-size: clamp(2.25rem, 4vw, 3.5rem);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+      color: $white-text;
+      &::before {
+        content: "";
+        display: block;
+        width: 48px;
+        height: 1px;
+        margin-bottom: 1.75rem;
+        background: rgba($white-text, 0.55);
+      }
+    }
+    p {
+      max-width: 28rem;
+      margin: 0 0 2.5rem;
+      padding: 0;
+      font-size: 16px;
+      line-height: 1.9;
+      color: rgba($title-text, 0.72);
+    }
+  }
+  .thumbnail-container {
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.8);
+  }
+}
+
+.cs-feature-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1rem;
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 6px;
+  }
+}
+.cs-feature-link-label {
+  padding-bottom: 6px;
+  font-family: $font-heading;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: $white-text;
+  border-bottom: 1px solid rgba($white-text, 0.35);
+  transition: border-color 0.4s ease;
+}
+.cs-feature-link-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba($white-text, 0.35);
+  border-radius: 50%;
+  color: $white-text;
+  transition:
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    color 0.4s ease,
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .cs-feature-link:hover {
+    .cs-feature-link-label {
+      border-color: $primary;
+    }
+    .cs-feature-link-arrow {
+      color: $dark;
+      border-color: $primary;
+      background-color: $primary;
+      transform: rotate(45deg);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-feature-link-label,
+  .cs-feature-link-arrow {
+    transition: none;
+  }
+  .cs-feature-link:hover .cs-feature-link-arrow {
+    transform: none;
+  }
+}
+@media screen and (max-width: 991px) {
+  .cs-feature-premium .feature-content {
+    margin-bottom: 2.5rem;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .cs_circle_btn_wrap {
+    margin-bottom: 2rem;
+  }
+}
+
+.overlay-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50px;
+  height: 50px;
+}
+
+@media screen and (max-width: 767px) {
+  .cs-feature-style-2 {
+    --cs-video-band-height: 460px;
+  }
+}
+
+@media screen and (max-width: 575px) {
+  .cs-feature-style-2 {
+    --cs-video-band-height: 360px;
+  }
+}

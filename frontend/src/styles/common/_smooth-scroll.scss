@@ -1,0 +1,26 @@
+/*--------------------------------------------------------------
+Smooth scrolling (Lenis)
+  Lenis adds the `lenis` classes to <html> while it runs. These rules are the ones its
+  documentation asks for, kept here so the site does not load a third-party stylesheet.
+----------------------------------------------------------------*/
+
+// Lenis moves the page itself every frame; the browser's own smooth scrolling would fight it.
+html.lenis,
+html.lenis body {
+  height: auto;
+  scroll-behavior: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+// Panels that scroll on their own (add data-lenis-prevent to the element).
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+// An embedded video would swallow the wheel while the pointer is over it.
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}

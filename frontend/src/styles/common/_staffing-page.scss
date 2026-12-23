@@ -1,0 +1,174 @@
+@use "../default/color-variable" as *;
+
+.st-sec {
+  padding-top: clamp(2.5rem, 6vw, 5rem);
+}
+.st-lead {
+  max-width: 720px;
+  margin: 1.5rem auto 0;
+  color: $body-text;
+  line-height: 1.8;
+  text-align: center;
+}
+.st-models {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin-top: 2.5rem;
+  article {
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    padding: 1.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.03);
+  }
+  h3,
+  p {
+    margin: 0;
+    justify-content: flex-start;
+    text-align: left;
+  }
+  h3 {
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+  }
+  p {
+    color: $body-text;
+    line-height: 1.7;
+  }
+}
+.st-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  button {
+    padding: 0.85rem 1.8rem;
+    border: 1px solid rgba($primary, 0.5);
+    border-radius: 999px;
+    background: transparent;
+    color: #fff;
+    font-family: $font-heading;
+    font-weight: 600;
+    cursor: pointer;
+    &:hover {
+      background: rgba($primary, 0.14);
+    }
+    &[aria-pressed="true"] {
+      border-color: $primary;
+      background: $primary;
+      color: #160802;
+    }
+  }
+}
+.st-card {
+  max-width: 900px;
+  margin: 1.5rem auto 0;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border: 1px solid rgba($primary, 0.35);
+  border-radius: 28px;
+  background:
+    radial-gradient(70% 45% at 100% 0%, rgba($primary, 0.16), transparent 70%),
+    linear-gradient(160deg, #15100c, #0a0705);
+  > h2 {
+    margin: 0 0 0.4rem;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    justify-content: flex-start;
+    text-align: left;
+  }
+  > p {
+    margin: 0 0 1.5rem;
+    color: $body-text;
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+.st-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  .is-wide {
+    grid-column: 1 / -1;
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    background: #000;
+    color: #fff;
+    font: inherit;
+    &:focus {
+      border-color: $primary;
+      outline: none;
+    }
+  }
+  input[type="file"]::file-selector-button {
+    margin-right: 0.9rem;
+    padding: 0.4rem 0.9rem;
+    border: 0;
+    border-radius: 999px;
+    background: $primary;
+    color: #160802;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button[type="submit"] {
+    justify-self: start;
+    border: 0;
+    cursor: pointer;
+    &:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+  }
+  .st-trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+  }
+}
+.st-field {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  > span {
+    color: $body-text;
+    font-size: 0.88rem;
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+.st-error {
+  margin: 0;
+  color: #ff8d7a;
+  justify-content: flex-start;
+  text-align: left;
+}
+.st-consent {
+  margin: 0;
+  color: $body-text;
+  font-size: 0.82rem;
+  justify-content: flex-start;
+  text-align: left;
+}
+.st-done {
+  padding: 1.5rem;
+  border: 1px solid #25d366;
+  border-radius: 18px;
+  color: #fff;
+}
+@media (max-width: 991px) {
+  .st-models {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .st-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

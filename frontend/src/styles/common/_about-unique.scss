@@ -1,0 +1,411 @@
+@use "../default/color-variable" as *;
+
+/* About Us page */
+.ab2-sec {
+  position: relative;
+  padding-top: clamp(3rem, 7vw, 6rem);
+  padding-bottom: clamp(1rem, 3vw, 2rem);
+}
+
+/* 1. Intro */
+.ab2-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  p {
+    max-width: 520px;
+    margin: 0 0 1.75rem;
+    color: $body-text;
+    line-height: 1.8;
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+.ab2-intro-visual {
+  position: relative;
+  padding: 0 0 3rem 3rem;
+  > img:first-of-type {
+    display: block;
+    width: 100%;
+    height: clamp(300px, 36vw, 480px);
+    object-fit: cover;
+    border-radius: 28px 28px 120px 28px;
+    border: 1px solid rgba($primary, 0.35);
+  }
+  .ab2-small {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 42%;
+    height: 38%;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 4px solid $dark;
+    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.8);
+  }
+}
+.ab2-ring {
+  position: absolute;
+  top: -1.5rem;
+  right: -1.5rem;
+  width: 150px;
+  height: 150px;
+  border: 1px dashed rgba($primary, 0.7);
+  border-radius: 50%;
+  animation: ab2Spin 24s linear infinite;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: $primary;
+    box-shadow: 0 0 14px $primary;
+  }
+}
+@keyframes ab2Spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.ab2-badge {
+  position: absolute;
+  padding: 0.55rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(16, 11, 8, 0.85);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  animation: ab2Float 5s ease-in-out infinite;
+}
+.ab2-badge-a {
+  top: 14%;
+  right: -0.5rem;
+}
+.ab2-badge-b {
+  top: 52%;
+  right: 8%;
+  animation-delay: -1.5s;
+}
+.ab2-badge-c {
+  bottom: 6%;
+  left: 46%;
+  animation-delay: -3s;
+}
+@keyframes ab2Float {
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+/* 2. Ribbon */
+.ab2-ribbon {
+  margin-top: clamp(2rem, 5vw, 4rem);
+  overflow: hidden;
+  border-block: 1px solid rgba(255, 255, 255, 0.12);
+  background: $primary;
+  div {
+    display: flex;
+    width: max-content;
+    animation: ab2Slide 38s linear infinite;
+  }
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 1.5rem 1rem 0;
+    color: #160802;
+    font-family: $font-heading;
+    font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  i {
+    font-style: normal;
+    font-size: 0.8em;
+    color: #160802;
+  }
+}
+@keyframes ab2Slide {
+  to {
+    translate: -33.333% 0;
+  }
+}
+
+/* 3. Facts */
+.ab2-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    padding: 1.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.025);
+    transition: border-color 0.3s, translate 0.3s;
+    &:hover {
+      border-color: rgba($primary, 0.6);
+      translate: 0 -6px;
+    }
+  }
+  b {
+    display: block;
+    font-family: "DM Sans", sans-serif;
+    font-size: clamp(3.5rem, 8vw, 6rem);
+    font-weight: 800;
+    line-height: 1;
+    color: $primary;
+  }
+  span {
+    display: block;
+    margin-top: 0.6rem;
+    color: $body-text;
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+
+/* 4. Flip cards */
+.ab2-flips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+.ab2-flip {
+  perspective: 1200px;
+  height: 280px;
+  outline: none;
+}
+.ab2-flip-in {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ab2-flip:hover .ab2-flip-in,
+.ab2-flip:focus-visible .ab2-flip-in {
+  transform: rotateY(180deg);
+}
+.ab2-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2rem;
+  border-radius: 28px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  h3 {
+    margin: 0 0 0.6rem;
+    color: #fff;
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  }
+  p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.9);
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+.ab2-front {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.03);
+  small {
+    position: absolute;
+    top: 1.5rem;
+    left: 2rem;
+    color: transparent;
+    font-family: "DM Sans", sans-serif;
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1;
+    -webkit-text-stroke: 1.5px $primary;
+  }
+  span {
+    color: $primary;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    justify-content: flex-start;
+  }
+}
+.ab2-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(160deg, $primary, #8a2a07);
+  justify-content: center;
+}
+
+/* 5. Bento */
+.ab2-bento {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  li {
+    position: relative;
+    overflow: hidden;
+    padding: 1.75rem;
+    min-height: 240px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.025);
+    transition: border-color 0.3s, background 0.3s;
+    &::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      bottom: -40px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba($primary, 0.4), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    &:hover {
+      border-color: rgba($primary, 0.6);
+      &::after {
+        opacity: 1;
+      }
+    }
+    &:nth-child(1),
+    &:nth-child(4) {
+      grid-column: span 2;
+    }
+    svg {
+      color: $primary;
+    }
+    h3 {
+      margin: 1.25rem 0 0.5rem;
+      color: #fff;
+      font-size: 1.4rem;
+      justify-content: flex-start;
+      text-align: left;
+    }
+    p {
+      margin: 0;
+      color: $body-text;
+      justify-content: flex-start;
+      text-align: left;
+    }
+  }
+}
+
+/* 6. Steps */
+.ab2-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+  li {
+    position: relative;
+    padding-top: 4.5rem;
+    &::before {
+      content: "";
+      position: absolute;
+      top: 1.6rem;
+      left: 3.5rem;
+      right: -1.25rem;
+      height: 2px;
+      background: linear-gradient(to right, $primary, rgba($primary, 0.15));
+    }
+    &:last-child::before {
+      display: none;
+    }
+    b {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: grid;
+      place-items: center;
+      width: 3.2rem;
+      height: 3.2rem;
+      border-radius: 50%;
+      background: $primary;
+      color: #160802;
+      font-family: "DM Sans", sans-serif;
+      font-weight: 800;
+      transition: scale 0.3s;
+    }
+    &:hover b {
+      scale: 1.12;
+    }
+    h3 {
+      margin: 0 0 0.5rem;
+      color: #fff;
+      font-size: 1.35rem;
+      justify-content: flex-start;
+      text-align: left;
+    }
+    p {
+      margin: 0;
+      color: $body-text;
+      justify-content: flex-start;
+      text-align: left;
+    }
+  }
+}
+
+@media (max-width: 991px) {
+  .ab2-intro,
+  .ab2-flips {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ab2-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    li:nth-child(n) {
+      grid-column: auto;
+    }
+  }
+  .ab2-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    li:nth-child(2)::before {
+      display: none;
+    }
+  }
+}
+@media (max-width: 575px) {
+  .ab2-facts,
+  .ab2-bento,
+  .ab2-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ab2-steps li::before {
+    display: none;
+  }
+  .ab2-intro-visual {
+    padding-left: 1.5rem;
+  }
+  .ab2-badge-b {
+    display: none;
+  }
+  .ab2-ring {
+    width: 100px;
+    height: 100px;
+    right: -0.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab2-ring,
+  .ab2-badge,
+  .ab2-ribbon div {
+    animation: none;
+  }
+}

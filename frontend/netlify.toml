@@ -1,0 +1,5 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Redirects and headers are in public/_redirects and public/_headers.

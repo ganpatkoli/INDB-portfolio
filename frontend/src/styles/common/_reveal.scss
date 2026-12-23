@@ -1,0 +1,126 @@
+// Entrance animations (replace AOS, WOW and animate.css). Driven by data-reveal attributes,
+// see src/lib/reveal.ts and src/components/layout/reveal-observer.tsx.
+
+// Hidden only while the page is marked ready and the element has not been revealed yet.
+.reveal-ready [data-reveal]:not(.is-revealed):not([data-reveal-now]) {
+  opacity: 0;
+}
+
+// Failsafe: if the observer never starts (the page failed to load its scripts), show the content
+// after 3 seconds. Once the observer runs it adds .reveal-active and this rule no longer applies,
+// so elements further down the page still wait for their scroll animation.
+.reveal-ready:not(.reveal-active) [data-reveal]:not(.is-revealed):not([data-reveal-now]) {
+  animation: reveal-failsafe 0s 3s forwards;
+}
+
+// "data-reveal-now" elements play at first paint with no script, so they never wait for hydration.
+.reveal-ready [data-reveal].is-revealed,
+[data-reveal][data-reveal-now] {
+  // "backwards" keeps the element's own transform and hover styles intact once the animation ends.
+  animation: var(--reveal-name) var(--reveal-duration, 700ms) var(--reveal-ease, ease-out)
+    var(--reveal-delay, 0ms) backwards;
+}
+
+[data-reveal="fade-up"] {
+  --reveal-name: reveal-fade-up;
+}
+[data-reveal="fade-down"] {
+  --reveal-name: reveal-fade-down;
+}
+[data-reveal="fade-left"] {
+  --reveal-name: reveal-fade-left;
+}
+[data-reveal="fade-right"] {
+  --reveal-name: reveal-fade-right;
+}
+[data-reveal="zoom-in"] {
+  --reveal-name: reveal-zoom-in;
+}
+[data-reveal="zoom-in-right"] {
+  --reveal-name: reveal-zoom-in-right;
+}
+[data-reveal="slide-in-left"] {
+  --reveal-name: reveal-slide-in-left;
+}
+[data-reveal="bounce-in-left"] {
+  --reveal-name: reveal-bounce-in-left;
+  --reveal-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+[data-reveal="bounce-in-right"] {
+  --reveal-name: reveal-bounce-in-right;
+  --reveal-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes reveal-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes reveal-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0);
+  }
+}
+@keyframes reveal-fade-down {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -40px, 0);
+  }
+}
+@keyframes reveal-fade-left {
+  from {
+    opacity: 0;
+    transform: translate3d(60px, 0, 0);
+  }
+}
+@keyframes reveal-fade-right {
+  from {
+    opacity: 0;
+    transform: translate3d(-60px, 0, 0);
+  }
+}
+@keyframes reveal-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes reveal-zoom-in-right {
+  from {
+    opacity: 0;
+    transform: translate3d(-60px, 0, 0) scale(0.6);
+  }
+}
+@keyframes reveal-slide-in-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-100px, 0, 0);
+  }
+}
+@keyframes reveal-bounce-in-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-120px, 0, 0);
+  }
+}
+@keyframes reveal-bounce-in-right {
+  from {
+    opacity: 0;
+    transform: translate3d(120px, 0, 0);
+  }
+}
+
+// Sideways reveals start off-screen: clip (not hide) horizontal overflow so no scrollbar flashes
+// and sticky positioning keeps working.
+html,
+body {
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+}

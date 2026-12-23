@@ -1,0 +1,229 @@
+@use "../default/color-variable" as *;
+
+/*--------------------------------------------------------------
+04__Footer Style (Sheryians-inspired editorial footer)
+----------------------------------------------------------------*/
+
+.cs-footer-container {
+  position: relative;
+  overflow: hidden;
+  background-color: #050507;
+  background-image:
+    radial-gradient(50% 42% at 50% 0%, rgba($primary, 0.05), transparent 72%),
+    linear-gradient(180deg, #000 0%, #000 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: clamp(2.5rem, 4.5vw, 4rem);
+  padding-bottom: clamp(2rem, 3.5vw, 3rem);
+}
+
+.cs-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) repeat(2, minmax(140px, 0.9fr)) minmax(
+      200px,
+      1.2fr
+    );
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.cs-footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.cs-footer-logo {
+  display: inline-flex;
+  width: fit-content;
+  img {
+    display: block;
+    width: auto;
+    height: 72px;
+    max-height: none;
+  }
+}
+
+.cs-footer-tagline {
+  margin: 0;
+  max-width: 300px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: $body-text;
+}
+
+.cs-footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    color: rgba(255, 255, 255, 0.78);
+    transition:
+      color 0.25s ease,
+      border-color 0.25s ease,
+      background-color 0.25s ease,
+      transform 0.25s ease;
+    svg {
+      width: 17px;
+      height: 17px;
+    }
+    &:hover {
+      color: $primary;
+      background: rgba($primary, 0.1);
+      border-color: rgba($primary, 0.4);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.cs-footer-heading {
+  margin: 0 0 1.25rem;
+  font-family: $font-heading;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $white-text;
+}
+
+.cs-footer-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  a {
+    font-size: 14px;
+    line-height: 1.4;
+    color: $body-text;
+    transition: color 0.25s ease;
+    &:hover {
+      color: $primary;
+    }
+  }
+}
+
+.cs-footer-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cs-footer-contact-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  span {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.48);
+  }
+  a,
+  p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: $title-text;
+  }
+  a:hover {
+    color: $primary;
+  }
+}
+
+.cs-footer-bottom {
+  margin-top: clamp(2.75rem, 5vw, 4.25rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+  p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.55);
+  }
+}
+
+.cs-footer-spotlight {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  padding: 0.25rem 1rem 0;
+  text-align: center;
+  user-select: none;
+}
+
+.cs-footer-spotlight-wrap {
+  position: relative;
+  width: min(100%, 900px);
+  display: inline-grid;
+  place-items: center;
+  cursor: default;
+}
+
+.cs-footer-spotlight-text,
+.cs-footer-spotlight-fill {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke-linejoin: round;
+  path {
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+.cs-footer-spotlight-text {
+  stroke: rgba(255, 255, 255, 0.3);
+  stroke-width: 1.5px;
+}
+
+.cs-footer-spotlight-fill {
+  pointer-events: none;
+  opacity: 0;
+  stroke: $primary;
+  stroke-width: 2px;
+  -webkit-mask-image: radial-gradient(
+    clamp(100px, 11vw, 175px) circle at var(--mx, -999px) var(--my, -999px),
+    #000 0%,
+    rgba(0, 0, 0, 0.55) 45%,
+    transparent 82%
+  );
+  mask-image: radial-gradient(
+    clamp(100px, 11vw, 175px) circle at var(--mx, -999px) var(--my, -999px),
+    #000 0%,
+    rgba(0, 0, 0, 0.55) 45%,
+    transparent 82%
+  );
+  transition: opacity 0.25s ease;
+}
+
+.cs-footer-spotlight-wrap:hover .cs-footer-spotlight-fill {
+  opacity: 1;
+}
+
+@media screen and (max-width: 991px) {
+  .cs-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 575px) {
+  .cs-footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+}

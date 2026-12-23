@@ -1,0 +1,472 @@
+@use "../default/color-variable" as *;
+
+/*--------------------------------------------------------------
+02__General Style
+----------------------------------------------------------------*/
+
+/* Background Image */
+.cs-bg-secondary {
+  background-color: $dark-2;
+  background-image:
+    radial-gradient(60% 45% at 50% 0%, rgba($primary, 0.055), transparent 70%),
+    var(--bg-noise-secondary);
+}
+.cs-btn {
+  display: inline-block;
+  position: relative;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  color: $white-text;
+}
+.cs-btn:hover {
+  color: $primary;
+}
+.cs-btn::before {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0%;
+  height: 1px;
+  transition: all 0.3s ease-in-out;
+}
+
+.cs-btn:hover::before {
+  width: 80%;
+  transition: all 0.3s ease-in-out;
+  background-color: $primary;
+}
+button {
+  background-color: $primary;
+  padding: 16px 30px;
+  border: none;
+  transition: all 0.4s ease-in-out;
+  span {
+    color: $dark;
+    font-family: $font-heading;
+    font-size: 18px;
+  }
+}
+button:hover {
+  background-color: $secondary;
+}
+
+.cs_round_btn_wrap {
+  padding: 15px;
+  margin: -15px;
+  display: inline-block;
+}
+
+.cs_round_btn {
+  position: relative;
+  overflow: hidden;
+  height: 155px;
+  width: 155px;
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.025);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba($primary, 0.45);
+  box-shadow: 0 0 38px -16px rgba($primary, 0.35);
+  border-radius: 50%;
+  padding: 30px 15px;
+  color: $white-text;
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    color 0.35s ease;
+}
+
+.cs_round_btn span {
+  position: absolute;
+  width: 0px;
+  height: 0px;
+  left: 0;
+  top: 0;
+  background-color: $primary;
+  z-index: -1;
+  border-radius: 100%;
+  -webkit-transition: all 0.7s;
+  transition: all 0.7s;
+  -webkit-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+}
+
+.cs_round_btn:hover {
+  color: $dark;
+  border-color: $primary;
+  box-shadow: 0 0 42px -10px rgba($primary, 0.55);
+}
+.cs_round_btn:focus-visible {
+  outline: 2px solid $primary;
+  outline-offset: 3px;
+}
+
+.cs_round_btn:hover span {
+  height: 400px;
+  width: 400px;
+  opacity: 1;
+}
+.cs_circle_btn_wrap {
+  position: relative;
+  display: inline-block;
+  -webkit-transform: rotate(-20deg);
+  transform: rotate(-20deg);
+  opacity: 0;
+  top: -30px;
+  -webkit-transition: all 0.65s ease-in-out;
+  transition: all 0.65s ease-in-out;
+}
+.cs_circle_btn_wrap {
+  top: 0;
+  opacity: 1;
+}
+.cs_circle_btn_wrap {
+  -webkit-transform: rotate(0deg);
+  transform: rotate(0deg);
+  -webkit-transition-delay: 1.3s;
+  transition-delay: 1.3s;
+}
+
+/* Section Heading Style */
+.heading-caption {
+  text-align: center;
+  font-family: $font-heading;
+  background-image: var(--bg-caption);
+  background-repeat: no-repeat;
+  background-position: center center;
+  min-height: 27px;
+  span {
+    color: $primary;
+    font-size: 16px;
+  }
+}
+.section-title {
+  text-align: center;
+  margin-top: 12.5px;
+  padding-bottom: 4.063rem;
+  // Centred headings stop at a readable width and wrap evenly, so a long title never
+  // runs edge to edge or leaves one word alone on the last line.
+  h2,
+  h3 {
+    max-width: 20em;
+    margin-left: auto;
+    margin-right: auto;
+    text-wrap: balance;
+  }
+}
+
+/* Svg Button Style */
+.svg-btn svg {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 15px;
+  border-radius: 24px;
+  transition: all 0.3s ease-in-out;
+  width: 50px;
+  margin-left: 10px;
+}
+
+.svg-btn:hover {
+  color: $primary;
+  svg {
+    background: $primary;
+    border-color: $primary;
+    fill: $dark;
+    stroke: $dark;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 0 28px -6px rgba($primary, 0.65);
+  }
+}
+
+.cs-item-middle {
+  display: flex;
+  align-items: center;
+}
+
+.border-bottom-1px {
+  border-bottom: 1px solid $dark-3;
+}
+.color-white {
+  color: $white-text;
+}
+.margin-0 {
+  margin: 0px;
+}
+.cs-paragraph-large {
+  font-size: 20px;
+  line-height: 150%;
+}
+.bg-color-primary {
+  background: $primary;
+}
+.bg-color-secondary {
+  background: $secondary;
+}
+
+/* Preloader */
+.loader {
+  position: fixed;
+  z-index: 99;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: $focus-bg;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+// Fades out on its own, so the page below is never held back by script loading.
+.loader {
+  pointer-events: none;
+  animation: fadeOut 0.6s ease 0.5s forwards;
+}
+@keyframes fadeOut {
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.cs-loader-line {
+  margin: 0 auto;
+  width: 10%;
+  height: 3px;
+  background-color: $secondary;
+  animation: cs-loader-line 1s ease-in-out infinite alternate;
+}
+@keyframes cs-loader-line {
+  0% {
+    transform: scaleX(0.1);
+    -webkit-transform: scaleX(0.1);
+  }
+  100% {
+    transform: scaleX(2);
+    -webkit-transform: scaleX(2);
+  }
+}
+
+/* To Top */
+.to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  cursor: pointer;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s;
+}
+.to-top.active {
+  bottom: 30px;
+  pointer-events: auto;
+  opacity: 1;
+}
+@media screen and (min-width: 1199px) {
+  .cs-zigzag {
+    margin-top: 1.5rem;
+  }
+}
+/*----------------------------------------*/
+/*  ** CURSOR CSS START
+/*----------------------------------------*/
+[data-cursor] {
+  border-radius: 50%;
+}
+
+[data-cursor="0"] {
+  background-color: $primary;
+  height: 6px;
+  width: 6px;
+  box-shadow: 0 0 10px rgba($primary, 0.7);
+}
+
+[data-cursor="1"] {
+  border: 1px solid rgba($primary, 0.65);
+  height: 32px;
+  width: 32px;
+  transition:
+    width 0.25s ease,
+    height 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    left 0.3s linear,
+    top 0.3s linear;
+}
+
+// Over links: a soft translucent brand-teal lens (no colour-inverting blend, so text keeps its colour).
+.cursor-hover--a [data-cursor="1"] {
+  height: 56px;
+  width: 56px;
+  background-color: rgba($primary, 0.12);
+  border-color: rgba($primary, 0.9);
+  -webkit-backdrop-filter: blur(1px);
+  backdrop-filter: blur(1px);
+}
+
+/*--------------------------------------------------------------
+**__General Style For home 2
+----------------------------------------------------------------*/
+.cs-heading-style-2 {
+  .heading-caption {
+    text-align: left;
+    background: none;
+    margin-bottom: 0px;
+    span {
+      text-transform: uppercase;
+    }
+  }
+  .section-title {
+    padding: 0px;
+    h2 {
+      text-align: left;
+      margin-left: 0;
+      margin-right: 0;
+      max-width: 800px;
+      font-size: 52px;
+      text-transform: capitalize;
+      color: $white-text;
+    }
+  }
+}
+.cs-heading-style-2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 4.063rem;
+}
+// Compact pill button: carousel Prev / Next and the filled call-to-action.
+// Same border colour and hover fill as the round button, only the shape changes.
+.cs_round_btn_wrap_style_2 {
+  a,
+  button {
+    height: auto;
+    width: auto;
+    min-height: 48px;
+    padding: 12px 28px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-transform: uppercase;
+    // Hover fill grows from the centre instead of the top-left corner
+    span {
+      left: 50%;
+      top: 50%;
+    }
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: 3px;
+    }
+  }
+}
+.heading-area-arrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.cs-btn-for-arrow {
+  max-width: none;
+  display: inline;
+  a {
+    padding: 10px;
+    display: inline-flex;
+    height: auto;
+    width: auto;
+  }
+}
+@media screen and (max-width: 991px) {
+  .cs-heading-style-2 {
+    flex-direction: column;
+    align-items: flex-start;
+    .heading-area-arrow {
+      margin-top: 1.5rem;
+    }
+  }
+}
+@media screen and (max-width: 767px) {
+  .cs-heading-style-2 {
+    padding-bottom: 2.5rem;
+    .section-title {
+      h2 {
+        font-size: 42px;
+      }
+    }
+  }
+}
+/*--------------------------------------------------------------
+**__General Style For home 3
+----------------------------------------------------------------*/
+
+.cs-height-100vh {
+  height: 100vh;
+}
+
+/***__Caption Style -*/
+.cs-align-item-center {
+  display: flex;
+  align-items: center;
+}
+
+/***__Button Style -*/
+.cs_btn.cs_style_1 {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  padding: 20px 0;
+  padding-left: 32px;
+  white-space: nowrap;
+  color: $primary;
+  &::before {
+    content: "";
+    position: absolute;
+    height: 65px;
+    width: 65px;
+    border-radius: 50%;
+    background-color: $focus-bg;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 0px;
+    transition: all 0.6s ease-in-out;
+  }
+  svg {
+    margin-left: 15px;
+  }
+  > * {
+    position: relative;
+    z-index: 2;
+  }
+  &:hover {
+    &::before {
+      height: 36px;
+      width: 36px;
+      left: 100%;
+      margin-left: -28px;
+    }
+  }
+  &.cs_color_1 {
+    color: #fff;
+  }
+}
+.cs-font-number {
+  font-family: $font-body;
+}
+
+// Used by <Img fill>: covers a positioned parent. The width/height attributes on the
+// element still reserve the aspect ratio before the image loads.
+.img-fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}

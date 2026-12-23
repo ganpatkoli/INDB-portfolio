@@ -1,0 +1,19 @@
+node_modules
+# Uploaded CVs: personal data.
+storage
+dist
+coverage
+
+# Environment files: ignore every one except the documented template.
+.env
+.env.*
+!.env.example
+
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+*.log
+
+# Local host folders
+.vercel
+.netlify

@@ -1,0 +1,18 @@
+/*--------------------------------------------------------------
+  Background image mixin
+  The one way to put an image behind a section. The image is read from the --bg-url custom
+  property, which the markup sets with bgAttrs() (src/lib/bg.ts). The path given here is the
+  fallback, so an element without bgAttrs() looks the same as before.
+
+    .my-section { @include bg-image("/images/my-section.webp"); }
+    <section className="my-section" {...bgAttrs("/images/my-section.webp")}>
+
+  Pass `$reset: true` when a child of an element that sets --bg-url also uses this mixin,
+  so the child does not inherit the parent's image.
+----------------------------------------------------------------*/
+@mixin bg-image($fallback, $reset: false) {
+  @if $reset {
+    --bg-url: initial;
+  }
+  background-image: var(--bg-url, url(#{$fallback}));
+}

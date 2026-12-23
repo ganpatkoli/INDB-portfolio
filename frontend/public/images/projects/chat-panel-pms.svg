@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 818 902" width="818" height="902" role="img" aria-label="Chat Panel &amp; PMS">
+<defs><radialGradient id="g" cx="75%" cy="20%" r="75%"><stop offset="0" stop-color="#e8602e" stop-opacity=".55"/><stop offset="1" stop-color="#e8602e" stop-opacity="0"/></radialGradient>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16100c"/><stop offset="1" stop-color="#070504"/></linearGradient></defs>
+<rect width="818" height="902" fill="url(#b)"/><rect width="818" height="902" fill="url(#g)"/>
+<g transform="translate(209 190) scale(4)" fill="none" stroke="#e8602e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 25 h56 v34 h-30 l-14 12 v-12 h-12 z M74 40 h14 v28 h-10 v10 l-10 -10 h-14"/></g>
+<text x="60" y="720" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="58">Chat Panel &amp; PMS</text>
+<text x="60" y="780" fill="#e8602e" font-family="Arial, Helvetica, sans-serif" font-size="30" letter-spacing="3">INTERNAL COMMUNICATION</text>
+<text x="60" y="850" fill="#ffffff" fill-opacity=".45" font-family="Arial, Helvetica, sans-serif" font-size="24">INDB Tech Solutions</text>
+</svg>

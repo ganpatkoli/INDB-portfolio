@@ -1,0 +1,168 @@
+@use "../default/color-variable" as *;
+
+/*--------------------------------------------------------------
+17__Contact Page Style
+----------------------------------------------------------------*/
+.cs-contact-page-content {
+  max-width: 80%;
+}
+@media screen and (max-width: 1199px) {
+  .cs-contact-page-content {
+    max-width: 95%;
+  }
+}
+@media screen and (max-width: 767px) {
+  .cs-contact-page-content {
+    max-width: 100%;
+  }
+}
+/* Reset Rules */
+label {
+  cursor: pointer;
+}
+select {
+  appearance: none;
+}
+
+/* Remove native arrow on IE */
+select::-ms-expand {
+  display: none;
+}
+select:-moz-focusring {
+  color: transparent !important;
+}
+textarea {
+  resize: none;
+}
+/* Form Elements */
+.cs-contact-form li,
+.cs-contact-form .grid {
+  margin-bottom: 1.5rem;
+}
+.grid input:first-child {
+  margin-bottom: 1.5rem;
+}
+
+.cs-contact-form select,
+.cs-contact-form input,
+.cs-contact-form textarea {
+  width: 100%;
+  line-height: 1.5;
+  padding: 15px 10px;
+  border: 1px solid $focus-bg;
+  color: $white-text;
+  background: $dark;
+}
+.cs-contact-form textarea {
+  height: 170px;
+}
+.cs-contact-form {
+  ul {
+    margin-left: 0px;
+    padding: 0px;
+  }
+}
+.cs-contact-form ::placeholder {
+  color: inherit;
+  opacity: 1;
+}
+.cs-contact-form select:focus,
+.cs-contact-form input:focus,
+.cs-contact-form textarea:focus,
+.cs-contact-form input[type="checkbox"]:focus + label {
+  background: $dark-3;
+}
+
+/* Custom Checkbox */
+.cs-contact-form input[type="checkbox"] {
+  position: absolute;
+  left: -9999px;
+}
+
+.cs-contact-form input[type="checkbox"] + label {
+  position: relative;
+  display: inline-block;
+}
+
+@media screen and (min-width: 600px) {
+  .cs-contact-form .grid {
+    display: grid;
+    grid-gap: 1.5rem;
+  }
+
+  .cs-contact-form .grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cs-contact-form .grid-3 {
+    grid-template-columns: auto auto auto;
+    align-items: center;
+  }
+
+  .cs-contact-form .grid > *:not(:last-child) {
+    margin-bottom: 0;
+  }
+
+  .cs-contact-form .required-msg {
+    display: block;
+  }
+}
+
+@media screen and (min-width: 541px) {
+  .cs-contact-form input[type="checkbox"] + label::before {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .cs-contact-form input[type="checkbox"]:checked + label::after {
+    top: 3px;
+  }
+}
+
+/* Chatbox CTA Style */
+.cta-chatbox-container {
+  background-color: $focus-bg;
+  padding: 3rem 5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  .cta-chatbox-action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    a {
+      color: $primary;
+      margin-top: 1rem;
+    }
+  }
+}
+@media screen and (max-width: 767px) {
+  .cta-chatbox-container {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 3rem;
+  }
+}
+
+/* Frequently Asked Questions */
+.cs-faq-btn {
+  background-color: $dark-3;
+  border: 1px solid $focus-bg;
+  width: 100%;
+  padding: 10px 30px;
+  text-align: left;
+  span {
+    text-align: left;
+    line-height: 150%;
+    color: #fff;
+    font-family: $font-heading;
+    font-size: 20px;
+    text-align: left;
+  }
+}
+.cs-faq-btn:hover {
+  background: $dark;
+}
+.accordion-body {
+  color: $body-text;
+}

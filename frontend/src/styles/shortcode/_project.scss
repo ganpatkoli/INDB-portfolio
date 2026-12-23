@@ -1,0 +1,253 @@
+@use "../default/color-variable" as *;
+
+/*--------------------------------------------------------------
+12__Project Section & Page Style
+----------------------------------------------------------------*/
+
+.project-item {
+  margin-bottom: -24px;
+  .project-img {
+    position: relative;
+    padding-bottom: 1.5rem;
+    display: flex;
+    transition: all 0.4s ease-in-out;
+    overflow: hidden;
+    img {
+      width: 100%;
+      height: 100%;
+      transition: all 0.4s ease-in-out;
+    }
+  }
+  .project-img:hover {
+    cursor: pointer;
+    img {
+      transition: all 0.4s ease-in-out;
+      transform: scale(1.1);
+    }
+  }
+  .project-hover {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.35s ease;
+    background: linear-gradient(180deg, rgba(7, 8, 10, 0.1) 0%, rgba(7, 8, 10, 0.9) 100%);
+    border: 1px solid rgba($primary, 0.32);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    margin: 1rem;
+    a {
+      padding: 2rem;
+      margin-bottom: 0px;
+      display: flex;
+      span {
+        font-family: $font-heading;
+        font-style: normal;
+        font-weight: 700;
+        font-size: 26px;
+        line-height: 120%;
+        color: $white-text;
+        transition: all 0.4s ease-in-out;
+      }
+      .project-hover-text {
+        color: $white-text;
+      }
+      .portfolio-btn {
+        svg {
+          background-color: $focus-bg;
+          box-shadow: none;
+        }
+      }
+    }
+    a:hover {
+      .project-hover-text {
+        color: $secondary;
+      }
+    }
+  }
+  .project-img:hover {
+    .project-hover {
+      opacity: 1;
+      padding-bottom: 10px;
+    }
+  }
+  .project-title-link {
+    display: block;
+    h4 {
+      transition: color 0.4s ease-in-out;
+    }
+    &:hover h4 {
+      color: $secondary;
+      text-decoration: underline;
+    }
+  }
+  p {
+    margin-bottom: 0px;
+    padding-bottom: 0px;
+  }
+}
+
+/*--------------------------------------------------------------
+Project grids: one spacing scale for every breakpoint
+Phone (up to 575px): 1 column. Tablet (576 to 991px): 2 columns. Desktop (992px+): 3 columns.
+The card pulls itself up 24px to cancel Bootstrap's column margin, so grids reset both
+and set their own row gap here.
+----------------------------------------------------------------*/
+
+.cs-project-grid {
+  --cs-project-gap: 2.5rem;
+  --cs-project-text-gap: 0.25rem;
+
+  > [class*="col-"] {
+    margin-bottom: var(--cs-project-gap);
+  }
+  .project-item {
+    margin-bottom: 0;
+    .project-img {
+      padding-bottom: 1rem;
+    }
+    h4 {
+      margin-bottom: var(--cs-project-text-gap);
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+@media screen and (min-width: 576px) {
+  .cs-project-grid {
+    --cs-project-gap: 3rem;
+    .project-item .project-img {
+      padding-bottom: 1.25rem;
+    }
+  }
+}
+
+@media screen and (min-width: 992px) {
+  .cs-project-grid {
+    --cs-project-gap: 4rem;
+    --cs-project-text-gap: 0.5rem;
+    .project-item .project-img {
+      padding-bottom: 1.5rem;
+    }
+  }
+}
+
+.service-feature-width {
+  max-width: 1520px;
+  @media screen and (max-width: 991px) {
+    .cs-portfolio-feature-content {
+      margin-top: 2rem;
+    }
+  }
+  @media screen and (max-width: 575px) {
+    .cs-portfolio-feature-content .project-feature-bottom {
+      margin-top: 2rem;
+      .line-100px {
+        margin-top: 2rem;
+      }
+    }
+  }
+  .cs-portfolio-feature-content {
+    .project-feature-top {
+      h4 {
+        color: $primary;
+      }
+      .divider {
+        width: 100%;
+        height: 2px;
+        background-color: $primary;
+        margin-bottom: 1.5rem;
+      }
+    }
+    .project-feature-bottom {
+      margin-top: 3rem;
+      .line-100px {
+        width: 100px;
+        height: 2px;
+        margin-top: 3rem;
+      }
+    }
+  }
+}
+
+/* Portfolio Details Page */
+
+.project-info {
+  max-width: 1090px;
+  margin: auto;
+  .project-inf0-item {
+    max-width: 300px;
+    p {
+      font-size: 18px;
+    }
+  }
+  .details-width-content {
+    .text-row-full-center {
+      max-width: 870px;
+      margin: auto;
+      // Room between paragraphs and under headings now that sections hold several.
+      p + p {
+        margin-top: 1.25rem;
+      }
+      h2,
+      h3 {
+        margin-bottom: 1rem;
+      }
+    }
+    // Gap between the last paragraph and a pull quote.
+    .cs-blog-quote {
+      margin-top: 3rem;
+    }
+    .double-image {
+      display: flex;
+      justify-content: center;
+    }
+    .img-full-container {
+      display: flex;
+      justify-content: center;
+    }
+  }
+}
+
+/*--------------------------------------------------------------
+**__For Home 2
+----------------------------------------------------------------*/
+
+.cs-portfolio-style-2 {
+  .project-hover {
+    a:hover {
+      .project-hover-text {
+        color: $white-text;
+        align-items: center;
+      }
+    }
+  }
+}
+
+/*--------------------------------------------------------------
+**__For Personal portfolio
+----------------------------------------------------------------*/
+
+.project-style-3 {
+  .all-project-style-3 {
+    // Every row gets the same gap (see .cs-project-grid); the base card pulls itself up 24px, which is cancelled here.
+    .col-lg-6,
+    .col-lg-4 {
+      margin-bottom: var(--cs-project-gap);
+    }
+    h4 {
+      margin-bottom: 0px;
+    }
+    .project-item {
+      margin-bottom: 0;
+      img {
+        border-radius: 10px;
+      }
+    }
+  }
+}

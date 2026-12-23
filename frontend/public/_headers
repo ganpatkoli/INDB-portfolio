@@ -1,0 +1,21 @@
+# Netlify and Cloudflare Pages.
+# The Content-Security-Policy itself is written into every page by scripts/prerender.ts
+# (it needs your form endpoint's address); only frame-ancestors has to be a header.
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=63072000
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: frame-ancestors 'self'
+
+# File names under /assets contain a hash that changes with the content, so they can be
+# cached for a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/images/*
+  Cache-Control: public, max-age=604800
+/icons/*
+  Cache-Control: public, max-age=604800

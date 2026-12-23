@@ -1,0 +1,111 @@
+@use "../default/color-variable" as *;
+@use "stroke-text";
+
+/*--------------------------------------------------------------
+10__Fun Fact Counter Style
+----------------------------------------------------------------*/
+.fun-item {
+  .counter {
+    span {
+      @extend .stroke-text;
+      font-size: 130px;
+      line-height: 130%;
+    }
+  }
+  &:hover .counter span {
+    @include stroke-text.stroke-text-filled;
+  }
+  .fun-divider {
+    background-color: $secondary;
+    width: 200px;
+    height: 1px;
+    margin-bottom: 1.5rem;
+  }
+}
+.fun-items {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.fun-line {
+  height: 200px;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(255, 255, 255, 0.14),
+    transparent
+  );
+}
+@media screen and (max-width: 991px) {
+  .fun-items {
+    flex-wrap: wrap;
+  }
+  .fun-line {
+    display: none !important;
+  }
+}
+// Compact counters (creative agency home): four equal columns, each opened by a hairline
+// with a short accent, so numbers and labels share the same edges at every width.
+.fun-fact.fun-fact-compact {
+  padding-top: var(--section-space);
+  padding-bottom: var(--section-space);
+}
+.fun-items.fun-items-style-2 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
+
+  .fun-item {
+    position: relative;
+    padding-top: clamp(1.25rem, 2vw, 1.75rem);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    &::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 48px;
+      height: 2px;
+      background: $primary;
+    }
+  }
+  .fun-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .counter span {
+    display: block;
+    font-family: $font-heading;
+    font-size: clamp(3.25rem, 5.4vw, 5.25rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums; // keeps the width steady while the number counts up
+  }
+  .fun-title h4 {
+    margin: 0;
+    font-family: $font-heading;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: $title-text;
+  }
+}
+@media screen and (max-width: 991px) {
+  .fun-items.fun-items-style-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2.5rem;
+  }
+}
+@media screen and (max-width: 420px) {
+  .fun-items.fun-items-style-2 {
+    gap: 1.5rem;
+    .fun-title h4 {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+  }
+}

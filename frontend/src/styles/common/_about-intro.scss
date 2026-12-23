@@ -1,0 +1,414 @@
+@use "../default/color-variable" as *;
+
+/*--------------------------------------------------------------
+About intro (About page)
+  An arched photo, a round photo in a glass ring, and the story beside them.
+
+  Motion, in the order a visitor sees it:
+  1. The title rises word by word out of a mask.
+  2. The photos are uncovered with a wipe while the image inside settles from a zoom.
+  3. A ring of text turns slowly around the experience number.
+  4. While scrolling, the photos drift at different speeds (browsers with scroll-driven
+     animations only; others skip it).
+
+  Everything is visible without JavaScript. The hidden "before" states only apply under
+  .reveal-ready (see _reveal.scss), with the same 3 second failsafe as the rest of the site.
+----------------------------------------------------------------*/
+
+$intro-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+.about-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  // Four faint vertical lines that fade out toward the edges.
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.045) 1px,
+      transparent 1px
+    );
+    background-size: 25% 100%;
+    -webkit-mask-image: radial-gradient(ellipse at 40% 45%, #000 20%, transparent 72%);
+    mask-image: radial-gradient(ellipse at 40% 45%, #000 20%, transparent 72%);
+  }
+}
+
+.about-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2.5rem, 7vw, 7rem);
+}
+
+/* ---------- Photos ---------- */
+
+.about-intro-visual {
+  position: relative;
+  padding-bottom: 12%;
+}
+
+.about-intro-arch {
+  position: relative;
+  width: 84%;
+  margin-left: auto;
+  aspect-ratio: 4 / 4.7;
+  .about-intro-media {
+    border-radius: 999px 999px 28px 28px;
+  }
+}
+
+.about-intro-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7);
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1.5s $intro-ease;
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1);
+    transition: transform 1.8s $intro-ease;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    background: linear-gradient(180deg, transparent 55%, rgba($focus-bg, 0.5));
+  }
+}
+
+.about-intro-round {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 46%;
+  .about-intro-media {
+    border-radius: 50%;
+    transition-delay: 0.35s;
+  }
+}
+
+// Glass ring around the round photo. It floats; the wrapper drifts on scroll.
+.about-intro-round-frame {
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: about-intro-float 9s ease-in-out infinite;
+}
+
+.about-intro-badge {
+  position: absolute;
+  top: 5%;
+  left: 3%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: clamp(104px, 11vw, 132px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  background: rgba($dark, 0.62);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.6);
+  transition:
+    opacity 0.9s ease 0.9s,
+    transform 1s $intro-ease 0.9s;
+}
+
+.about-intro-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: about-intro-spin 22s linear infinite;
+  text {
+    font-family: $font-heading;
+    font-size: 8.6px;
+    font-weight: 600;
+    text-transform: uppercase;
+    fill: $body-text;
+  }
+}
+
+.about-intro-badge-num {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.08em;
+  font-family: $font-body;
+  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: $title-text;
+  span:last-child:not(.count) {
+    margin-top: 0.05em;
+    font-size: 0.55em;
+    color: $primary;
+    text-shadow: 0 0 18px rgba($primary, 0.55);
+  }
+}
+
+.reveal-ready .about-intro-visual:not(.is-revealed) {
+  .about-intro-media {
+    clip-path: inset(0 0 100% 0);
+    img {
+      transform: scale(1.3);
+    }
+  }
+  .about-intro-badge {
+    opacity: 0;
+    transform: translateY(24px) scale(0.9);
+  }
+}
+.reveal-ready:not(.reveal-active) .about-intro-visual:not(.is-revealed) {
+  .about-intro-media {
+    animation: about-intro-unclip 0s 3s forwards;
+  }
+  .about-intro-badge {
+    animation: about-intro-show 0s 3s forwards;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-intro-visual:hover .about-intro-media img {
+    transform: scale(1.05);
+  }
+}
+
+/* ---------- Text ---------- */
+
+.about-intro-caption {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+  font-family: $font-heading;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: $primary;
+  span {
+    width: 48px;
+    height: 1px;
+    background: linear-gradient(90deg, $primary, transparent);
+  }
+}
+
+.about-intro-title {
+  margin: 0 0 clamp(1.5rem, 2.5vw, 2.25rem);
+  max-width: 14ch;
+  font-size: clamp(2.4rem, 4.8vw, 4.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: $title-text;
+}
+
+// Each word sits in a mask and rises into it; --i staggers the words.
+.about-intro-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  > span {
+    display: inline-block;
+    transition: transform 1.1s $intro-ease calc(var(--i, 0) * 90ms);
+  }
+}
+.reveal-ready .about-intro-title:not(.is-revealed) .about-intro-word > span {
+  transform: translateY(115%);
+}
+.reveal-ready:not(.reveal-active)
+  .about-intro-title:not(.is-revealed)
+  .about-intro-word
+  > span {
+  animation: about-intro-rise 0s 3s forwards;
+}
+
+.about-intro-body {
+  max-width: 52ch;
+  p {
+    margin: 0 0 1.1rem;
+    font-size: 16px;
+    line-height: 1.85;
+    color: $body-text;
+  }
+  .about-intro-lead {
+    margin-bottom: 1.4rem;
+    font-size: clamp(17px, 1.5vw, 20px);
+    line-height: 1.75;
+    color: $title-text;
+  }
+}
+
+.about-intro-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  padding-top: clamp(1.5rem, 2.5vw, 2rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  .about-duo-cta {
+    margin-top: 0;
+  }
+}
+
+.about-intro-sign {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0 !important; // beats the paragraph spacing above
+  strong {
+    font-family: $font-heading;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: $title-text;
+  }
+  span {
+    font-size: 14px;
+    color: $body-text;
+  }
+}
+
+/* ---------- Scroll-driven drift (progressive enhancement) ---------- */
+
+@supports (animation-timeline: view()) {
+  // The individual `translate` and `scale` properties are used so these do not fight the
+  // reveal and hover transforms above.
+  .about-intro-media img {
+    scale: 1.12;
+    animation: about-intro-drift linear both;
+    animation-timeline: view();
+  }
+  .about-intro-round {
+    animation: about-intro-lift linear both;
+    animation-timeline: view();
+  }
+  .about-intro-badge {
+    animation: about-intro-lift-reverse linear both;
+    animation-timeline: view();
+  }
+}
+
+@keyframes about-intro-rise {
+  to {
+    transform: none;
+  }
+}
+@keyframes about-intro-unclip {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes about-intro-show {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes about-intro-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes about-intro-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes about-intro-drift {
+  from {
+    translate: 0 -5%;
+  }
+  to {
+    translate: 0 5%;
+  }
+}
+@keyframes about-intro-lift {
+  from {
+    translate: 0 60px;
+  }
+  to {
+    translate: 0 -60px;
+  }
+}
+@keyframes about-intro-lift-reverse {
+  from {
+    translate: 0 -30px;
+  }
+  to {
+    translate: 0 30px;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .about-intro-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-intro-content {
+    order: -1; // story first on small screens
+  }
+  .about-intro-visual {
+    max-width: 560px;
+  }
+  .about-intro-title {
+    max-width: 16ch;
+  }
+}
+@media screen and (max-width: 575px) {
+  .about-intro-arch {
+    width: 90%;
+  }
+  .about-intro-round {
+    width: 50%;
+  }
+  .about-intro-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-intro-round-frame,
+  .about-intro-ring,
+  .about-intro-media img,
+  .about-intro-round,
+  .about-intro-badge {
+    animation: none;
+    translate: none;
+    scale: none;
+  }
+  .about-intro-word > span,
+  .about-intro-media,
+  .about-intro-media img,
+  .about-intro-badge {
+    transition: none;
+  }
+}

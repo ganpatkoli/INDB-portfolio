@@ -1,0 +1,314 @@
+@use "../default/color-variable" as *;
+
+/*--------------------------------------------------------------
+07__Call To Action Style
+----------------------------------------------------------------*/
+
+.cs-cta {
+  text-align: center;
+  .cta-container {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(4rem, 7vw, 6.25rem) clamp(1.5rem, 5vw, 4rem);
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background-color: $dark-2;
+    background-image:
+      linear-gradient(90deg, transparent, rgba($primary, 0.8), transparent),
+      radial-gradient(60% 85% at 50% 0%, rgba($primary, 0.1), transparent 72%),
+      radial-gradient(55% 70% at 50% 130%, rgba(255, 255, 255, 0.04), transparent 70%),
+      linear-gradient(180deg, #120a07 0%, #000 100%);
+    background-size:
+      46% 1px,
+      auto,
+      auto,
+      auto;
+    background-position:
+      50% 0,
+      0 0,
+      0 0,
+      0 0;
+    background-repeat: no-repeat;
+    box-shadow: 0 32px 72px -30px rgba(0, 0, 0, 0.85);
+    max-width: 100%;
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+      background-position: center top;
+      -webkit-mask-image: radial-gradient(70% 90% at 50% 35%, #000, transparent 78%);
+      mask-image: radial-gradient(70% 90% at 50% 35%, #000, transparent 78%);
+    }
+    > * {
+      position: relative;
+      z-index: 1;
+    }
+  }
+  .cs-cta-content {
+    .cs-cta-text {
+      font-size: 80px;
+      color: $white-text;
+      display: inline;
+      padding-right: 0.7rem;
+    }
+    .cs-cta-btn {
+      font-family: $font-heading;
+      color: $primary;
+      font-weight: 600;
+      display: inline;
+      transition: all 0.3s ease-in-out;
+      &:hover {
+        color: $secondary;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 1199px) {
+  .cs-cta-btn {
+    width: 35%;
+    margin-left: 7px;
+    svg {
+      max-width: 40px !important;
+      padding: 10px;
+      border-radius: 25px;
+    }
+  }
+  .cs-cta-text {
+    font-size: 60px !important;
+    color: $white-text;
+  }
+}
+
+@media screen and (max-width: 991px) {
+}
+
+@media screen and (max-width: 767px) {
+  .cs-cta-btn {
+    width: 35% !important;
+    margin-left: 7px;
+    svg {
+      max-width: 40px !important;
+      padding: 10px;
+      border-radius: 25px;
+    }
+  }
+  .cs-cta-text {
+    font-size: 40px !important;
+    color: $white-text;
+  }
+}
+
+/*--------------------------------------------------------------
+**__CTA Style For Home 2
+  A calm, deep panel: one soft spotlight from the top, a fine grid that fades out
+  toward the edges, a neutral hairline and a plain dark shadow (no coloured halo).
+----------------------------------------------------------------*/
+
+.cs-cta.cs-cta-statement {
+  padding-top: var(--section-space);
+  padding-bottom: var(--section-space);
+}
+
+.cta-container-style-2 {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(4rem, 7vw, 6.5rem) clamp(1.5rem, 5vw, 4rem);
+  border-radius: 28px;
+  background-color: #0b0c10;
+  background-image:
+    linear-gradient(90deg, transparent, rgba($primary, 0.85), transparent),
+    // top accent line
+    radial-gradient(60% 85% at 50% 0%, rgba($primary, 0.12), transparent 72%),
+    // spotlight
+    radial-gradient(55% 70% at 50% 130%, rgba(255, 255, 255, 0.04), transparent 70%),
+    // cool floor glow
+    linear-gradient(180deg, #120a07 0%, #000 100%);
+  background-size:
+    46% 1px,
+    auto,
+    auto,
+    auto;
+  background-position:
+    50% 0,
+    0 0,
+    0 0,
+    0 0;
+  background-repeat: no-repeat;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.2),
+      rgba(255, 255, 255, 0.06) 35%,
+      rgba(255, 255, 255, 0.04)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+  // Fine grid, strongest behind the text and gone by the edges.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    background-position: center top;
+    -webkit-mask-image: radial-gradient(70% 90% at 50% 35%, #000, transparent 78%);
+    mask-image: radial-gradient(70% 90% at 50% 35%, #000, transparent 78%);
+  }
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+  h6 {
+    margin: 0 0 1.25rem;
+    font-family: $font-heading;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: $primary;
+  }
+  .cs-cta-content {
+    display: block;
+    max-width: 780px;
+    margin: 0 auto 2.5rem;
+    h2 {
+      margin: 0;
+      font-family: $font-heading;
+      font-weight: 700;
+      font-size: clamp(1.75rem, 3.4vw, 2.875rem);
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: $white-text;
+    }
+  }
+}
+
+@media screen and (max-width: 575px) {
+  .cta-container-style-2 {
+    border-radius: 22px;
+  }
+}
+
+/* Closing call to action (inner pages) */
+.cta2-sec {
+  padding: clamp(3rem, 7vw, 6rem) 0;
+}
+.cta2 {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  padding: clamp(2rem, 5vw, 4rem);
+  border: 1px solid rgba($primary, 0.35);
+  border-radius: 32px;
+  background:
+    radial-gradient(60% 120% at 100% 100%, rgba($primary, 0.35), transparent 70%),
+    linear-gradient(160deg, #15100c, #0a0705);
+}
+.cta2-ghost {
+  position: absolute;
+  right: -0.05em;
+  bottom: -0.28em;
+  z-index: -1;
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(7rem, 22vw, 18rem);
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+.cta2-text {
+  h2 {
+    margin: 1rem 0 0;
+    font-size: clamp(2.2rem, 5.5vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: $white-text;
+    justify-content: flex-start;
+    text-align: left;
+    em {
+      color: $primary;
+    }
+  }
+  .about-duo-caption {
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+.cta2-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.cta2-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.2rem 1rem 1.8rem;
+  border-radius: 999px;
+  background: $primary;
+  color: #160802;
+  font-weight: 700;
+  transition: background 0.3s, color 0.3s, translate 0.3s;
+  span {
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    background: #160802;
+    color: $primary;
+    transition: rotate 0.3s;
+  }
+  &:hover {
+    background: #fff;
+    translate: 0 -3px;
+    span {
+      rotate: 45deg;
+    }
+  }
+}
+.cta2-mail {
+  color: $body-text;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  &:hover {
+    color: $primary;
+  }
+}
+@media (max-width: 767px) {
+  .cta2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

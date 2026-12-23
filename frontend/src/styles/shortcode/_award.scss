@@ -1,0 +1,193 @@
+@use "../default/color-variable" as *;
+
+/*--------------------------------------------------------------
+14__Award Section Style
+----------------------------------------------------------------*/
+.cs-award {
+  .cs-award-container {
+    .award-items {
+      .award-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 2.5rem 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        transition:
+          background-color 0.3s ease,
+          border-color 0.3s ease;
+        &:hover {
+          background-color: rgba(255, 255, 255, 0.025);
+          border-top-color: rgba($primary, 0.35);
+        }
+        .award-text {
+          max-width: 650px;
+          p {
+            margin-bottom: 0px;
+          }
+        }
+        .award-name {
+          min-width: 185px;
+        }
+        .award-btn {
+          a {
+            color: $primary;
+            svg {
+              margin-left: 10px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+@media screen and (max-width: 1199px) {
+  .award-item {
+    flex-direction: column;
+    padding: 1.5rem 1rem !important;
+    .award-btn {
+      margin-top: 1rem;
+    }
+  }
+}
+
+/*--------------------------------------------------------------
+**__Award Style for home 2
+----------------------------------------------------------------*/
+.award-style-2 {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 0px;
+  padding-bottom: 0px;
+  .cs-service-animated-text {
+    margin-bottom: 0px;
+    margin-top: 2.5rem;
+  }
+}
+@media screen and (max-width: 1199px) {
+  .award-style-2 {
+    width: 100vw;
+  }
+}
+@media screen and (max-width: 1024px) {
+  .award-style-2 {
+    .award-items {
+      margin-left: 3rem;
+      .award-item {
+        flex-direction: row;
+        width: 80%;
+        .award-btn {
+          margin-top: 0px;
+        }
+        .award-name {
+          min-width: auto !important;
+        }
+      }
+    }
+  }
+}
+@media screen and (max-width: 991px) {
+  .award-style-2 {
+    width: initial;
+    flex-direction: column;
+    .award-items {
+      margin-top: 4.063rem;
+      margin-left: 0px;
+      width: 100% !important;
+      .award-item {
+        width: 100% !important;
+      }
+    }
+  }
+}
+
+/*--------------------------------------------------------------
+**__Award & Experiecnce Style for home 3
+----------------------------------------------------------------*/
+.cs-award-expe3 {
+  .award-items-style-2 {
+    .award-item-style-2 {
+      padding: 1rem 0rem !important;
+      a {
+        color: $secondary;
+      }
+      .award-name {
+        h6 {
+          padding-bottom: 0rem;
+        }
+      }
+    }
+  }
+  .experience-items {
+    display: flex;
+    justify-content: space-evenly;
+    .ex-couple-items {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      .experience-item {
+        padding: 10px;
+        .cs-service-box {
+          border-radius: 50%;
+          .ex-box-content {
+            text-align: center;
+            padding: 1rem;
+            min-width: 200px;
+            img {
+              max-height: 100px !important;
+              margin-bottom: 1rem;
+            }
+            h4 {
+              padding: 0px;
+              margin: 0px;
+            }
+            .skill-prog {
+              color: $primary;
+              text-transform: uppercase;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+@media screen and (max-width: 1199px) {
+  .cs-award-expe3 {
+    .award-items-style-2 {
+      .award-item-style-2 {
+        flex-direction: row;
+      }
+    }
+  }
+}
+@media screen and (max-width: 991px) {
+  .cs-award-expe3 {
+    .experience-items {
+      justify-content: flex-start;
+    }
+  }
+}
+@media screen and (max-width: 399px) {
+  .cs-award-expe3 {
+    .award-items-style-2 {
+      .award-item-style-2 {
+        .award-date {
+          display: none;
+        }
+      }
+    }
+    .experience-items {
+      .ex-couple-items {
+        .experience-item {
+          .cs-service-box {
+            .ex-box-content {
+              min-width: 150px;
+              img {
+                max-height: 50px !important;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

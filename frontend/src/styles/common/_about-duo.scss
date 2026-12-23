@@ -1,0 +1,572 @@
+@use "../default/color-variable" as *;
+@use "stroke-text";
+
+/*--------------------------------------------------------------
+About duo (AboutSplit)
+  Editorial text column and two overlapping photos.
+
+  Motion, in the order a visitor sees it:
+  1. The title rises word by word out of a mask.
+  2. The photos are uncovered with a wipe while the image inside settles from a zoom.
+  3. While scrolling, the photos, the glass frame and the counter card drift at different
+     speeds, and the oversized outlined word slides sideways (browsers with scroll-driven
+     animations only; others simply skip it).
+  4. The small photo floats; hovering anywhere in the section fills the outlined word.
+
+  Everything is visible without JavaScript, and prefers-reduced-motion removes the motion.
+  The hidden "before" states only apply under .reveal-ready (see _reveal.scss), with the same
+  3 second failsafe the rest of the site uses.
+----------------------------------------------------------------*/
+
+$duo-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+.about-duo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+// Oversized outlined word behind everything (DM Sans: Syne's overlapping contours show when outlined).
+.about-duo-ghost {
+  position: absolute;
+  top: 3%;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  font-family: $font-body;
+  font-weight: 800;
+  font-size: clamp(8rem, 22vw, 21rem);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  --stroke-color: rgba(255, 255, 255, 0.07);
+  --stroke-fill: linear-gradient(
+    180deg,
+    rgba(232, 96, 46, 0.2),
+    rgba(232, 96, 46, 0) 90%
+  );
+  --stroke-duration: 1.4s;
+}
+
+.about-duo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 6rem);
+}
+
+/* ---------- Text column ---------- */
+
+.about-duo-caption {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0 0 1.25rem;
+  font-family: $font-heading;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: $primary;
+}
+
+.about-duo-pulse {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgba($primary, 0.55);
+  border-radius: 50%;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    margin: -2px 0 0 -2px;
+    border-radius: 50%;
+    background: $primary;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: 1px solid $primary;
+    border-radius: 50%;
+    opacity: 0;
+    animation: stat-ping 2.8s ease-out infinite;
+  }
+}
+
+.about-duo-title {
+  margin: 0 0 clamp(1.5rem, 2.5vw, 2.25rem);
+  max-width: 13ch;
+  font-size: clamp(2.5rem, 5.2vw, 4.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: $title-text;
+}
+
+// Each word sits in a mask and rises into it; --i staggers the words.
+.about-duo-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  > span {
+    display: inline-block;
+    transition: transform 1.1s $duo-ease calc(var(--i, 0) * 90ms);
+  }
+}
+
+.reveal-ready .about-duo-title:not(.is-revealed) .about-duo-word > span {
+  transform: translateY(115%);
+}
+
+.reveal-ready:not(.reveal-active)
+  .about-duo-title:not(.is-revealed)
+  .about-duo-word
+  > span {
+  animation: about-duo-rise 0s 3s forwards;
+}
+
+.about-duo-text {
+  max-width: 54ch;
+  p {
+    margin: 0 0 1.1rem;
+    font-size: 16px;
+    line-height: 1.85;
+    color: $body-text;
+  }
+  .about-duo-lead {
+    padding-left: 1.4rem;
+    border-left: 1px solid rgba($primary, 0.55);
+    font-size: 18px;
+    line-height: 1.8;
+    color: $title-text;
+  }
+}
+
+.about-duo-points {
+  margin: clamp(1.75rem, 3vw, 2.5rem) 0 0;
+  padding: 0;
+  max-width: 54ch;
+  list-style: none;
+  counter-reset: duo-point;
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem;
+    padding: 1rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    font-family: $font-heading;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: $title-text;
+    counter-increment: duo-point;
+    transition:
+      padding-left 0.6s $duo-ease,
+      color 0.4s ease;
+    &:last-child {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    &::before {
+      content: "0" counter(duo-point);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      color: $primary;
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-duo-points li:hover {
+    padding-left: 0.75rem;
+    color: $primary;
+  }
+}
+
+.about-duo-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4rem;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  padding: 0.5rem 0.5rem 0.5rem 1.75rem;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.5s ease;
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 4px;
+  }
+}
+
+.about-duo-cta-label {
+  font-family: $font-heading;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: $title-text;
+}
+
+.about-duo-cta-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: $focus-bg;
+  background: $primary;
+  transition: transform 0.7s $duo-ease;
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-duo-cta:hover {
+    border-color: rgba($primary, 0.6);
+    .about-duo-cta-arrow {
+      transform: rotate(45deg);
+    }
+  }
+}
+
+/* ---------- Photos ---------- */
+
+.about-duo-visual {
+  position: relative;
+  padding-bottom: 14%;
+}
+
+.about-duo-back {
+  position: relative;
+  width: 84%;
+  margin-left: auto;
+  aspect-ratio: 565 / 515;
+}
+
+.about-duo-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 24px;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7);
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1.5s $duo-ease;
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1);
+    transition: transform 1.8s $duo-ease;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    background: linear-gradient(180deg, transparent 55%, rgba($focus-bg, 0.5));
+  }
+}
+
+.about-duo-top {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 52%;
+  .about-duo-media {
+    border-radius: 22px;
+    transition-delay: 0.35s;
+  }
+}
+
+// Glass mount. It floats; the wrapper around it is the one that drifts on scroll.
+.about-duo-top-frame {
+  width: 100%;
+  aspect-ratio: 305 / 326;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: about-duo-float 9s ease-in-out infinite;
+}
+
+.about-duo-orbit {
+  position: absolute;
+  top: -34px;
+  right: -22px;
+  z-index: 2;
+  width: 96px;
+  height: 96px;
+  border: 1px dashed rgba($primary, 0.55);
+  border-radius: 50%;
+  animation: about-duo-spin 24s linear infinite;
+  &::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    border-radius: 50%;
+    background: $primary;
+    box-shadow: 0 0 14px rgba($primary, 0.9);
+  }
+}
+
+.about-duo-badge {
+  position: absolute;
+  top: 9%;
+  left: 2%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.1rem 1.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  background: rgba($focus-bg, 0.55);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.6);
+  transition:
+    opacity 0.9s ease 0.9s,
+    transform 1s $duo-ease 0.9s;
+}
+
+.about-duo-badge-num {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.1em;
+  font-family: $font-body;
+  font-size: clamp(2.6rem, 4vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: $title-text;
+  span:last-child:not(.count) {
+    margin-top: 0.1em;
+    font-size: 0.5em;
+    color: $primary;
+    text-shadow: 0 0 20px rgba($primary, 0.55);
+  }
+}
+
+.about-duo-badge-label {
+  font-family: $font-heading;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: $body-text;
+}
+
+// "Before" states for the photo reveal: covered, zoomed in, card hidden.
+.reveal-ready .about-duo-visual:not(.is-revealed) {
+  .about-duo-media {
+    clip-path: inset(0 0 100% 0);
+    img {
+      transform: scale(1.3);
+    }
+  }
+  .about-duo-back::before {
+    opacity: 0;
+  }
+  .about-duo-badge {
+    opacity: 0;
+    transform: translateY(24px) scale(0.92);
+  }
+}
+
+.reveal-ready:not(.reveal-active) .about-duo-visual:not(.is-revealed) {
+  .about-duo-media {
+    animation: about-duo-unclip 0s 3s forwards;
+  }
+  .about-duo-badge {
+    animation: about-duo-show 0s 3s forwards;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-duo-visual:hover .about-duo-media img {
+    transform: scale(1.06);
+  }
+}
+
+/* ---------- Scroll-driven drift (progressive enhancement) ---------- */
+
+@supports (animation-timeline: view()) {
+  // The individual `translate` and `scale` properties are used so these do not fight the
+  // reveal and hover transforms above.
+  .about-duo-media img {
+    scale: 1.12;
+    animation: about-duo-drift linear both;
+    animation-timeline: view();
+  }
+  .about-duo-top {
+    animation: about-duo-lift linear both;
+    animation-timeline: view();
+  }
+  .about-duo-badge {
+    animation: about-duo-lift-reverse linear both;
+    animation-timeline: view();
+  }
+  .about-duo-ghost {
+    animation: about-duo-slide linear both;
+    animation-timeline: view();
+  }
+}
+
+@keyframes about-duo-rise {
+  to {
+    transform: none;
+  }
+}
+
+@keyframes about-duo-unclip {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes about-duo-show {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes about-duo-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes about-duo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes about-duo-drift {
+  from {
+    translate: 0 -5%;
+  }
+  to {
+    translate: 0 5%;
+  }
+}
+
+@keyframes about-duo-lift {
+  from {
+    translate: 0 70px;
+  }
+  to {
+    translate: 0 -70px;
+  }
+}
+
+@keyframes about-duo-lift-reverse {
+  from {
+    translate: 0 -34px;
+  }
+  to {
+    translate: 0 34px;
+  }
+}
+
+@keyframes about-duo-slide {
+  from {
+    translate: 6vw 0;
+  }
+  to {
+    translate: -10vw 0;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .about-duo-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-duo-title {
+    max-width: 16ch;
+  }
+  .about-duo-visual {
+    max-width: 640px;
+  }
+}
+
+@media screen and (max-width: 575px) {
+  .about-duo-ghost {
+    top: 1%;
+  }
+  .about-duo-back {
+    width: 90%;
+    &::before {
+      transform: translate(10px, -10px);
+    }
+  }
+  .about-duo-top {
+    width: 56%;
+  }
+  .about-duo-top-frame {
+    border-radius: 24px;
+  }
+  .about-duo-top .about-duo-media {
+    border-radius: 17px;
+  }
+  .about-duo-orbit {
+    right: -6px;
+    width: 72px;
+    height: 72px;
+  }
+  .about-duo-badge {
+    padding: 0.85rem 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-duo-top-frame,
+  .about-duo-orbit,
+  .about-duo-pulse::after,
+  .about-duo-media img,
+  .about-duo-top,
+  .about-duo-badge,
+  .about-duo-ghost {
+    animation: none;
+    translate: none;
+    scale: none;
+  }
+  .about-duo-word > span,
+  .about-duo-media,
+  .about-duo-media img,
+  .about-duo-badge,
+  .about-duo-points li,
+  .about-duo-cta,
+  .about-duo-cta-arrow {
+    transition: none;
+  }
+}

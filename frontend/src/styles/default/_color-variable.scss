@@ -1,0 +1,44 @@
+/*--------------------------------------------------------------
+  Design tokens
+  Edit these values to re-theme the template. Sass variables are
+  used by the partials; the :root block exposes the same values
+  as CSS custom properties for components and inline overrides.
+----------------------------------------------------------------*/
+$primary: #e8602e;
+$secondary: #ff8a4c;
+$dark: #000000;
+$focus-bg: #2a110a;
+$white-text: #fff;
+$title-text: #f3f5f8;
+$body-text: #a8a29e;
+$dark-2: #0a0705;
+$dark-3: #140d09;
+$error: #ff8f8f;
+
+// Font stacks. The CSS variables are defined in src/styles/fonts.css
+$font-body: var(--font-manrope), "Manrope", sans-serif;
+$font-heading: "Syne", var(--font-manrope), "Manrope", sans-serif;
+
+:root {
+  --color-primary: #{$primary};
+  --color-secondary: #{$secondary};
+  --color-dark: #{$dark};
+  --color-dark-2: #{$dark-2};
+  --color-focus-bg: #{$focus-bg};
+  --color-title: #{$title-text};
+  --color-body: #{$body-text};
+  --color-white: #{$white-text};
+  --color-error: #{$error};
+
+  // Headline scale shared by the hero and the statement sections that follow it.
+  // Re-size the whole home page by editing these two lines.
+  --fs-display-xl: clamp(2.5rem, min(6.8vw, 11.5vh), 6.5rem);
+  --fs-display-lg: clamp(2.25rem, 4.8vw, 4.25rem);
+  --section-space: clamp(4.5rem, 9vw, 8rem);
+
+  // Textures used on every page. Per-section backgrounds are set in the markup instead
+  // (see src/lib/bg.ts and docs/backgrounds.md).
+  --bg-noise-main: url(/images/noise-bg-main.webp);
+  --bg-noise-secondary: url(/images/noise-bg-secondary.webp);
+  --bg-caption: url(/images/sec-caption.svg);
+}

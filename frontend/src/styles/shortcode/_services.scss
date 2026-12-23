@@ -1,0 +1,539 @@
+@use "../default/mixins" as *;
+@use "../default/color-variable" as *;
+
+/*--------------------------------------------------------------
+19__Services Section & Pages Style
+----------------------------------------------------------------*/
+
+.cs-services-text {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  .heading-caption {
+    text-align: left;
+    background-position: left;
+    span {
+      margin-left: 20px;
+    }
+  }
+  .section-title {
+    text-align: left;
+    h2,
+    h3 {
+      margin-left: 0;
+      margin-right: 0;
+    }
+  }
+}
+
+.cs-services-list {
+  .services-item {
+    display: flex;
+    background: rgba(255, 255, 255, 0.025);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    align-items: center;
+    padding: 2rem;
+    margin-bottom: 1rem;
+    justify-content: space-around;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    transition:
+      transform 0.35s ease,
+      border-color 0.35s ease,
+      background-color 0.35s ease,
+      box-shadow 0.35s ease;
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  .service-icon {
+    background: rgba($primary, 0.08);
+    border: 1px solid rgba($primary, 0.22);
+    padding: 1.4rem;
+    border-radius: 5rem;
+    transition:
+      background-color 0.35s ease,
+      border-color 0.35s ease,
+      transform 0.35s ease;
+  }
+  .service-text {
+    margin-right: 1rem;
+    h4 {
+      max-width: 350px;
+      transition: color 0.35s ease;
+    }
+    p {
+      max-width: 440px;
+    }
+    h4:hover {
+      color: $primary;
+      text-decoration: underline;
+    }
+  }
+  .services-item:hover {
+    transform: translateY(-3px);
+    background: rgba($primary, 0.055);
+    border-color: rgba($primary, 0.36);
+    box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.85);
+    .service-icon {
+      background: rgba($primary, 0.16);
+      border-color: rgba($primary, 0.45);
+      transform: scale(1.04);
+    }
+    .service-text h4 {
+      color: $white-text;
+    }
+  }
+}
+
+.cs-service-animated-text {
+  margin-bottom: 3rem;
+}
+
+@media screen and (max-width: 1199px) {
+  .services-item {
+    flex-direction: column;
+    align-items: flex-start !important;
+    .service-icon {
+      margin-bottom: 1rem;
+    }
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .cs-service-title {
+    padding-bottom: 1rem;
+  }
+}
+
+:root {
+  --rotationDuration: 20s;
+  --hoverDuration: 0.3s;
+  --easeIn: cubic-bezier(0.32, 0, 0.67, 0);
+  --easeOut: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.link__svg {
+  width: 100%;
+  height: auto;
+  transform-box: fill-box;
+  fill: $white-text;
+  stroke: $white-text;
+  stroke-width: 0.05em;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 10rem;
+  height: 10rem;
+  display: inline-block;
+  text-transform: uppercase;
+  font-family: $font-heading;
+  letter-spacing: 0.3em;
+  word-spacing: 0.3em;
+  background: rgba(12, 13, 17, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 50px -18px rgba(0, 0, 0, 0.85);
+  border-radius: 500px;
+  padding: 5px;
+}
+
+.link__arrow {
+  transform-origin: 50% 50%;
+  transition: transform var(--hoverDuration) / 2 var(--easeIn);
+}
+
+.link:hover .link__arrow {
+  transform: scale(1.1);
+  transition: transform var(--hoverDuration) var(--easeOut);
+}
+
+.link__arrow {
+  stroke-width: 0.075em;
+}
+
+.link__text {
+  animation: rotate normal infinite var(--rotationDuration) linear;
+  transform-origin: 50% 50%;
+}
+
+.link:hover .link__text {
+  animation-play-state: paused;
+}
+
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Services Page Style */
+
+.cs-work-process-container {
+  .process-item {
+    img {
+      margin-bottom: 2rem;
+    }
+    .process-number {
+      font-size: 16px;
+      color: $primary;
+    }
+  }
+}
+
+.service-content {
+  .service-list-title {
+    h2 {
+      font-size: 100px;
+      color: $primary;
+      margin-bottom: 1.5rem;
+      z-index: 0;
+      // The title links to the service details page; keep the heading colour.
+      a {
+        color: inherit;
+      }
+      a:hover {
+        color: $secondary;
+      }
+    }
+  }
+  .services-double-list-text {
+    display: flex;
+  }
+}
+
+.services-img {
+  display: flex;
+  justify-content: center;
+}
+
+.services-column-left {
+  padding: 2rem 0rem;
+  li {
+    color: $body-text;
+    list-style: none;
+  }
+}
+
+.marging-left-service {
+  margin-left: -200px;
+}
+
+.margin-right-service {
+  margin-right: -500px;
+  margin-left: 200px;
+}
+
+@media screen and (max-width: 1199px) {
+  .service-content {
+    .service-list-title {
+      h2 {
+        font-size: 70px;
+      }
+    }
+  }
+  .marging-left-service {
+    margin-left: -100px;
+  }
+  .margin-right-service {
+    margin-right: -400px;
+    margin-left: 50px;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .service-content {
+    .service-list-title {
+      h2 {
+        font-size: 60px;
+      }
+    }
+  }
+  .marging-left-service {
+    margin-left: 0px;
+  }
+  .margin-right-service {
+    margin-right: 0px;
+    margin-left: 0px;
+  }
+  .services-img {
+    justify-content: start;
+  }
+  .services-img-margin {
+    margin-top: 3rem;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .services-double-list-text {
+    flex-direction: column;
+  }
+  .services-column-left {
+    padding: 0px;
+  }
+}
+
+@media screen and (max-width: 1199px) {
+  .service-content {
+    .service-list-title {
+      h2 {
+        font-size: 45px;
+      }
+    }
+  }
+}
+
+/* Services Details Page Style */
+
+.service-info-text {
+  h2 {
+    line-height: 150%;
+  }
+  .service-list-text {
+    display: flex;
+    .service-left-list {
+      padding-right: 5rem;
+    }
+  }
+}
+
+.service-list-text-container {
+  .service-list-text {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    .cs-dot-primary {
+      width: 15px;
+      height: 15px;
+      border-radius: 15px;
+      margin-right: 10px;
+    }
+    p {
+      margin: 0px;
+      color: $white-text;
+      font-family: $font-heading;
+    }
+  }
+}
+
+.service-details-row-left {
+  display: flex;
+  .service-details-img {
+    margin-right: 5rem;
+    margin-top: 2rem;
+    img {
+      transform: rotate(15deg) scale(1) translate(20px, 20px);
+      max-width: 100%;
+      transition: all 0.5s ease-in-out;
+    }
+  }
+  .service-details-img:hover {
+    img {
+      transform: rotate(0deg) scale(1.1) translate(20px, 20px);
+    }
+  }
+}
+
+.service-details-row-right {
+  h2 {
+    margin-bottom: 1rem;
+    padding-top: 4rem;
+  }
+  p + p {
+    margin-top: 1rem;
+  }
+  .service-details-row-divider {
+    width: 100px;
+    height: 2px;
+    border-radius: 5px;
+    margin-top: 3rem;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .service-info-text {
+    padding-bottom: 3rem;
+  }
+  .service-details-row-left {
+    justify-content: space-between;
+    align-items: center;
+    max-width: 80%;
+    margin-bottom: 2rem;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .service-details-row-left {
+    max-width: 100%;
+  }
+}
+
+@media screen and (max-width: 450px) {
+  .service-details-row-left {
+    flex-direction: column;
+    align-items: flex-start;
+    .service-details-img {
+      max-width: 90%;
+      margin-left: 2rem;
+    }
+  }
+}
+
+/*--------------------------------------------------------------
+**__Services Section Style 2 home 2
+----------------------------------------------------------------*/
+
+.cs-services-style-2 {
+  .services-style-2 {
+    .service-style-2 {
+      .service-container-2 {
+        border: 1px solid $focus-bg;
+        padding: 3rem 2rem;
+        img {
+          margin-bottom: 2rem;
+        }
+        h4 {
+          color: $white-text;
+        }
+        a {
+          margin-top: 1rem;
+        }
+      }
+      &:hover {
+        background-color: $focus-bg;
+        transition: all 0.5s ease-in-out;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 500px) {
+  .service-container-2 {
+    max-width: 90%;
+    margin: auto;
+  }
+}
+
+/*--------------------------------------------------------------
+__Services Style 3
+----------------------------------------------------------------*/
+
+.cs-services-style-3 {
+  .row {
+    .col-lg-4 {
+      margin-bottom: 30px;
+    }
+  }
+}
+
+.service-box-content {
+  img {
+    max-width: 50px;
+    margin-bottom: 2rem;
+  }
+}
+
+.cs-service-box.cs_round_btn {
+  width: 100%;
+  height: auto;
+  border-radius: 0px;
+  border: 1px solid $focus-bg;
+  &:hover {
+    border: 1px solid $dark;
+  }
+  span {
+    background-color: $dark;
+  }
+  .service-box-content {
+    padding: 1rem 2rem;
+    h4 {
+      color: $white-text;
+    }
+  }
+}
+
+.cs-service-box.cs_round_btn:hover {
+  span {
+    height: 1500px;
+    width: 1500px;
+    opacity: 1;
+    color: $focus-bg;
+  }
+}
+
+.image {
+  @include bg-image("/images/member-1.jpg");
+  height: 500px;
+  width: 500px;
+}
+
+.image2 {
+  @include bg-image("/images/member-1.jpg");
+  height: 500px;
+  width: 500px;
+}
+
+/*--------------------------------------------------------------
+**__Service item call-to-action (primary + secondary)
+----------------------------------------------------------------*/
+
+.cs-service-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.25rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba($body-text, 0.2);
+}
+
+.cs-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0.5rem 0.5rem 1.6rem;
+  border-radius: 999px;
+  background: $primary;
+  color: $dark;
+  font-size: 16px;
+  font-weight: 700;
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+  .cs-pill-btn-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: $dark;
+    color: $primary;
+    transition: transform 0.4s ease;
+  }
+  &:hover,
+  &:focus-visible {
+    color: $dark;
+    .cs-pill-btn-icon {
+      transform: rotate(-45deg);
+    }
+  }
+}
+
+.cs-pill-link {
+  padding: 0.95rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  color: $white-text;
+  font-size: 16px;
+  font-weight: 600;
+  transition:
+    border-color 0.4s ease,
+    color 0.4s ease,
+    background 0.4s ease;
+  &:hover,
+  &:focus-visible {
+    border-color: $primary;
+    background: rgba($primary, 0.07);
+    color: $primary;
+  }
+}

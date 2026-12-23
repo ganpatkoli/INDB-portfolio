@@ -1,0 +1,14 @@
+{
+  "name": "INDB Tech Solutions",
+  "short_name": "INDB Tech",
+  "description": "INDB Tech Solutions is a technology solutions company building modern digital products.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#081d34",
+  "theme_color": "#081d34",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

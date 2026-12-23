@@ -1,0 +1,141 @@
+@use "../default/color-variable" as *;
+
+.of-sec {
+  padding-top: clamp(2.5rem, 6vw, 5rem);
+}
+.of-lead {
+  max-width: 760px;
+  margin: 0 0 1.5rem;
+  color: $body-text;
+  line-height: 1.8;
+  justify-content: flex-start;
+  text-align: left;
+}
+.of-badges {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+  li {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.1rem 1.3rem;
+    border: 1px solid rgba($primary, 0.35);
+    border-radius: 18px;
+    background: rgba($primary, 0.06);
+  }
+  strong {
+    color: $primary;
+    font-family: $font-heading;
+    justify-content: flex-start;
+    text-align: left;
+  }
+  span {
+    color: $body-text;
+    font-size: 0.92rem;
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+.of-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin-top: 2rem;
+}
+.of-grid-4 {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+.of-card {
+  position: relative;
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color 0.3s, translate 0.3s;
+  &:is(a):hover {
+    border-color: $primary;
+    translate: 0 -4px;
+  }
+  h3,
+  p,
+  b {
+    margin: 0;
+    justify-content: flex-start;
+    text-align: left;
+  }
+  p {
+    color: $body-text;
+    line-height: 1.7;
+  }
+  b {
+    color: $primary;
+    font-family: $font-heading;
+    font-size: 1.6rem;
+  }
+  > span {
+    color: $primary;
+    font-size: 1.3rem;
+  }
+}
+.of-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+  li {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+    padding: 1.4rem;
+    border-top: 3px solid $primary;
+    border-radius: 0 0 18px 18px;
+    background: rgba(255, 255, 255, 0.03);
+  }
+  b {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: $primary;
+    color: #160802;
+  }
+  h3,
+  p {
+    margin: 0;
+    justify-content: flex-start;
+    text-align: left;
+  }
+  p {
+    color: $body-text;
+    line-height: 1.7;
+  }
+}
+.of-faq {
+  max-width: 900px;
+  margin: 2rem auto 0;
+}
+@media (max-width: 991px) {
+  .of-grid-4,
+  .of-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .of-badges {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 575px) {
+  .of-grid,
+  .of-grid-4,
+  .of-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

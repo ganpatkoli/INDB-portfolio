@@ -1,0 +1,59 @@
+# Apache (shared hosting, cPanel). Needs mod_rewrite and mod_headers, which most hosts enable.
+# Upload the contents of dist/ to your web root, including this file.
+
+# Unknown addresses: real 404 status with the site's own "Page not found" screen.
+ErrorDocument 404 /404.html
+
+# /about is the file /about/index.html. Serve it without redirecting to /about/.
+DirectorySlash Off
+Options -MultiViews -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # One main address: other domains and www go to https://indbtechsolutions.com with a 301.
+  RewriteCond %{HTTP_HOST} !^indbtechsolutions\.com$ [NC,OR]
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP_HOST} ^(www\.)?(indbtechsolutions?\.(com|in))$ [NC]
+  RewriteRule ^/*(.*)$ https://indbtechsolutions.com/$1 [R=301,L]
+
+  # Alternative addresses.
+  RewriteRule ^digital-agency/?$ / [R=301,L]
+  RewriteRule ^contact/?$ /contact-us [R=301,L]
+
+  # /about/ -> /about. The pattern swallows repeated slashes, so a request such as //example.com/
+  #                     can never produce a redirect to another host.
+  RewriteRule ^/*(.+?)/+$ /$1 [R=301,L]
+
+  # /about -> /about/index.html
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.+)$ /$1/index.html [L]
+</IfModule>
+
+# Never serve hidden files such as .env or .git. Files inside .well-known/ (used by certificate
+# renewal) keep working, because only the file's own name is tested.
+<FilesMatch "^\.">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Strict-Transport-Security "max-age=63072000"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Content-Security-Policy "frame-ancestors 'self'"
+
+  # Hashed build files can be cached for a year.
+  <FilesMatch "^.+\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

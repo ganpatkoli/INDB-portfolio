@@ -1,0 +1,263 @@
+@use "../default/color-variable" as *;
+@use "stroke-text";
+
+/*--------------------------------------------------------------
+11__Marquee Text Style
+----------------------------------------------------------------*/
+.line-text {
+  text-align: center;
+  animation: animate-first-screen 40s -40s linear infinite;
+  will-change: transform;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.line-text:nth-child(2) {
+  animation: animate-second-screen 100s -50s linear infinite;
+}
+
+.line {
+  display: flex;
+  width: 100%;
+}
+.line-violet {
+  z-index: 1;
+}
+
+@keyframes animate-first-screen {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes animate-second-screen {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-200%);
+  }
+}
+
+@media (max-width: 769px) {
+  .promo-lines {
+    min-height: 195px;
+  }
+  .line-red {
+    top: -73px;
+    height: 95px;
+  }
+  .line-violet {
+    top: -115px;
+    height: 95px;
+  }
+  .line-text {
+    font-size: 40px;
+    line-height: 76px;
+  }
+}
+.cs_moving_section_wrap {
+  overflow-x: hidden;
+}
+
+.cs_moving_section_in {
+  display: flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  min-width: 100%;
+}
+
+.cs_moving_section {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding: 5 0px;
+  animation: slide-left 20s linear infinite;
+}
+.cs_moving_section.cs_stroke_text {
+  margin: 0 10px;
+}
+
+.cs_animation_speed_10 {
+  animation: slide-left 10s linear infinite;
+}
+
+.cs_animation_speed_30 {
+  animation: slide-left 30s linear infinite;
+}
+
+.cs_animation_speed_40 {
+  animation: slide-left 40s linear infinite;
+}
+
+.cs_animation_speed_50 {
+  animation: slide-left 50s linear infinite;
+}
+
+.cs_moving_section_hover_push:hover .cs_moving_section {
+  animation-play-state: paused;
+}
+
+@keyframes slide-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+.cs-marquee {
+  display: flex;
+  overflow: hidden;
+  width: 100vw;
+  gap: 1rem;
+}
+.cs_moving_section {
+  span {
+    font-size: 4rem;
+    white-space: nowrap;
+    align-self: center;
+    font-family: $font-heading;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 60px;
+    line-height: 72px;
+    @extend .stroke-text;
+  }
+}
+
+/*--------------------------------------------------------------
+**__Style for home 2
+----------------------------------------------------------------*/
+.cs_moving_section_style_2 {
+  span {
+    font-size: 120px;
+    line-height: 152px;
+    text-transform: uppercase;
+  }
+}
+
+/*--------------------------------------------------------------
+**__Marquee band
+----------------------------------------------------------------*/
+.marquee {
+  position: relative;
+  padding: 2.2rem 0;
+  overflow: hidden;
+  color: $white-text;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(90deg, $dark-2, #141720 50%, $dark-2);
+}
+// Static wrapper: the edge fade must not travel with the moving track
+.marquee-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll calc(var(--marquee-elements, 4) * 9s) linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-marquee-content {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  font-family: $font-heading;
+  font-size: clamp(28px, 3.3vw, 46px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.marquee-text {
+  transition: color 0.4s ease;
+}
+// Every second phrase is outlined for rhythm
+.cs-marquee-content:nth-child(even) .marquee-text {
+  @extend .stroke-text;
+}
+.marquee-sep {
+  display: inline-flex;
+  margin: 0 clamp(1.5rem, 3vw, 2.75rem);
+  svg {
+    width: 0.7em;
+    height: 0.7em;
+    fill: $secondary;
+    animation: marquee-spin 12s linear infinite;
+  }
+}
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes marquee-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/*--------------------------------------------------------------
+**__Style for home 2 (oversized)
+----------------------------------------------------------------*/
+.marquee-style-2 {
+  padding: 3rem 0;
+  background: transparent;
+  .cs-marquee-content {
+    font-size: clamp(56px, 8.5vw, 132px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .marquee-text {
+    background: linear-gradient(100deg, $primary 0%, #b9f7a0 55%, $secondary 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .cs-marquee-content:nth-child(even) .marquee-text {
+    @extend .stroke-text;
+    --stroke-width: 0.02em;
+  }
+  .marquee-sep svg {
+    width: 0.42em;
+    height: 0.42em;
+    fill: $primary;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    width: auto;
+    animation: none;
+    justify-content: center;
+  }
+  .marquee-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    &[aria-hidden="true"] {
+      display: none;
+    }
+  }
+  .marquee-sep svg {
+    animation: none;
+  }
+}

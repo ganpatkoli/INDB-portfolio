@@ -1,0 +1,280 @@
+@use "../default/color-variable" as *;
+
+/*--------------------------------------------------------------
+Award board (AwardList)
+  One glass panel, one editorial row per award. A cursor spotlight (pointer variables set
+  by SpotlightList) lights the hovered row, a mint bar grows on its left edge, the name
+  slides forward and the arrow disc fills. The whole row is the link. Motion is off for
+  prefers-reduced-motion and the hover effects only apply to real mouse input.
+----------------------------------------------------------------*/
+
+$award-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+.award-board {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: $dark;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(48rem 22rem at 50% -6%, rgba($primary, 0.1), transparent 70%),
+      radial-gradient(40rem 20rem at 100% 110%, rgba($focus-bg, 0.7), transparent 70%);
+  }
+}
+
+.award-board-head {
+  text-align: center;
+}
+
+.award-board-list {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.045),
+    rgba(255, 255, 255, 0.008) 60%
+  );
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.award-row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1.05fr) minmax(0, 1.7fr) 9.5rem 11.5rem;
+  align-items: center;
+  column-gap: clamp(1rem, 2vw, 2rem);
+  padding: clamp(1.75rem, 2.8vw, 2.5rem) clamp(1.25rem, 3vw, 2.75rem);
+  & + & {
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  // Spotlight that follows the cursor.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    background: radial-gradient(
+      520px circle at var(--mx, 50%) var(--my, 50%),
+      rgba($primary, 0.11),
+      transparent 65%
+    );
+  }
+  // Bar on the left edge that grows from the middle.
+  &::after {
+    content: "";
+    position: absolute;
+    top: 14%;
+    bottom: 14%;
+    left: 0;
+    width: 2px;
+    transform: scaleY(0);
+    background: $primary;
+    box-shadow: 0 0 16px rgba($primary, 0.8);
+    transition: transform 0.7s $award-ease;
+  }
+}
+
+.award-row-index {
+  font-family: $font-heading;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: $body-text;
+  transition: color 0.4s ease;
+}
+
+.award-row-name {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.5vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: $title-text;
+  transition: transform 0.7s $award-ease;
+}
+
+.award-row-text {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 15px;
+  line-height: 1.75;
+  color: $body-text;
+}
+
+.award-row-date {
+  font-family: $font-heading;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: $title-text;
+}
+
+// The link stretches over the whole row, so the row is one big target.
+.award-row-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.1rem;
+  color: $primary;
+  text-decoration: none;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  &:focus-visible {
+    outline: none;
+    .award-row-arrow {
+      outline: 2px solid $primary;
+      outline-offset: 3px;
+    }
+  }
+}
+
+.award-row-cta {
+  font-family: $font-heading;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateX(10px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.7s $award-ease;
+}
+
+.award-row-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  transition:
+    color 0.4s ease,
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.5s ease,
+    transform 0.7s $award-ease;
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.award-row:has(.award-row-link:focus-visible) {
+  .award-row-cta {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .award-row:hover {
+    &::before {
+      opacity: 1;
+    }
+    &::after {
+      transform: scaleY(1);
+    }
+    .award-row-index {
+      color: $primary;
+    }
+    .award-row-name {
+      transform: translateX(14px);
+    }
+    .award-row-cta {
+      opacity: 1;
+      transform: none;
+    }
+    .award-row-arrow {
+      color: $focus-bg;
+      border-color: $primary;
+      background-color: $primary;
+      box-shadow: 0 0 34px -4px rgba($primary, 0.55);
+      transform: rotate(45deg);
+    }
+  }
+}
+
+@media screen and (max-width: 1199px) {
+  .award-row {
+    grid-template-columns: 3rem minmax(0, 1fr) 9.5rem 4rem;
+    row-gap: 0.75rem;
+  }
+  .award-row-text {
+    grid-column: 2 / 3;
+    grid-row: 2;
+  }
+  .award-row-date {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .award-row-link {
+    grid-column: 4;
+    grid-row: 1 / 3;
+  }
+  .award-row-cta {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 639px) {
+  .award-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0.6rem;
+  }
+  .award-row-index {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .award-row-name {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .award-row-text {
+    grid-column: 1 / 3;
+    grid-row: 3;
+  }
+  .award-row-date {
+    grid-column: 1;
+    grid-row: 4;
+  }
+  .award-row-link {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+  .award-row-arrow {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .award-row::before,
+  .award-row::after,
+  .award-row-index,
+  .award-row-name,
+  .award-row-cta,
+  .award-row-arrow {
+    transition: none;
+  }
+}

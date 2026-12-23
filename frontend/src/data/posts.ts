@@ -1,0 +1,77 @@
+import type { Post } from "@/types/content";
+
+/** Blog posts shown on the home, blog and personal pages. */
+export const posts: Post[] = [
+  {
+    slug: "the-impact-of-color-in-ui-ux-design",
+    title: "The Impact of Color in UI/UX Design",
+    tag: "UI Design",
+    readTime: "1 Min Read",
+    excerpt: "Best way to impress your web & mobile app customer to sell any",
+    image: "/images/blog-img-1.jpg",
+  },
+  {
+    slug: "how-to-conduct-user-research-for-your-design-project",
+    title: "How to Conduct User Research for Your Design Project?",
+    tag: "UI Design",
+    readTime: "1 Min Read",
+    excerpt: "Best way to impress your web & mobile app customer to sell any",
+    image: "/images/blog-img-2.jpg",
+  },
+  {
+    slug: "designing-for-accessibility-best-practices-for-inclusive-ux",
+    title: "Designing for Accessibility Best Practices for Inclusive UX",
+    tag: "UX Design",
+    readTime: "2 Minutes",
+    excerpt: "Best way to impress your web & mobile app customer to sell any",
+    image: "/images/blog-img-3.jpg",
+  },
+  {
+    slug: "creating-empathy-maps-for-better-user-understanding",
+    title: "Creating Empathy Maps for Better User Understanding",
+    tag: "UX Design",
+    readTime: "1 Min Read",
+    excerpt: "Best way to impress your web & mobile app customer to sell any",
+    image: "/images/blog-img-4.jpg",
+  },
+  {
+    slug: "designing-for-mobile-best-prac-tices-and-considerations",
+    title: "Designing for Mobile Best Practices and Considerations",
+    tag: "User Experience",
+    readTime: "4 Min Read",
+    excerpt: "Best way to impress your web & mobile app customer to sell any",
+    image: "/images/blog-img-5.jpg",
+  },
+  {
+    slug: "the-benefits-of-a-b-testing-in-ux-design",
+    title: "The Benefits of A/B Testing in UX Design",
+    tag: "Work Process",
+    readTime: "4 Min Read",
+    excerpt: "Best way to impress your web & mobile app customer to sell any",
+    image: "/images/blog-img-6.jpg",
+  },
+  {
+    slug: "10-tips-for-creating-an-intuitive-user-interface",
+    title: "10 Tips for Creating an Intuitive User Interface",
+    tag: "Development",
+    readTime: "4 Minutes",
+    excerpt: "Best way to impress your web & mobile app customer to sell any",
+    image: "/images/blog-img-7.jpg",
+  },
+  {
+    slug: "running-better-user-interviews",
+    title: "Running Better User Interviews",
+    tag: "Development",
+    readTime: "1 Min Read",
+    excerpt: "Best way to impress your web & mobile app customer to sell any",
+    image: "/images/blog-img-8.jpg",
+  },
+  {
+    slug: "the-importance-of-user-experi-ence-in-web-design",
+    title: "The Importance of User Experience in Web Design",
+    tag: "Work Process",
+    readTime: "4 Min Read",
+    excerpt: "Best way to impress your web & mobile app customer to sell any",
+    image: "/images/blog-img-9.jpg",
+  },
+];

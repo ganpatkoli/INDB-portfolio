@@ -1,0 +1,66 @@
+/*--------------------------------------------------------------
+Card radius
+One token rounds every card on the home pages (service boxes, project images, team
+portraits, testimonial cards). Change `--card-radius` in :root to restyle them all.
+----------------------------------------------------------------*/
+
+:root {
+  --card-radius: 20px;
+}
+
+// Service boxes: grid cards (home 3 + personal testimonials) and slider cards (home 2).
+// `overflow: hidden` keeps the hover fill inside the rounded corners.
+.cs-services-style-3 .cs-service-box.cs_round_btn,
+.cs-testi-style-3 .cs-service-box.cs_round_btn {
+  border-radius: var(--card-radius);
+  overflow: hidden;
+}
+
+.services-style-2 .service-style-2,
+.services-style-2 .service-style-2 .service-container-2 {
+  border-radius: var(--card-radius);
+}
+
+// Project and team images. They zoom on hover and have 1.5rem of space under the picture,
+// so the corners are clipped on the box (not the <img>) and the zoom stays inside them.
+.project-item .project-img,
+.cs-team .members .member .member-img {
+  clip-path: inset(0 0 1.5rem 0 round var(--card-radius));
+}
+
+// The tint that appears on hover sits 1rem inside the image, so it gets its own, smaller radius.
+.project-item .project-hover {
+  border-radius: calc(var(--card-radius) - 6px);
+}
+
+// Video thumbnail (digital agency)
+.cs-feature .thumbnail-container img {
+  border-radius: var(--card-radius);
+}
+
+.cs-feature-premium .thumbnail-container {
+  border-radius: var(--card-radius);
+}
+
+// Team social bar: the joined links get rounded outer corners.
+.cs-team .members .member .member-social a:first-child {
+  border-radius: calc(var(--card-radius) - 8px) 0 0 calc(var(--card-radius) - 8px);
+}
+.cs-team .members .member .member-social a:last-child {
+  border-radius: 0 calc(var(--card-radius) - 8px) calc(var(--card-radius) - 8px) 0;
+}
+
+// Live chat box and FAQ rows
+.cta-chatbox-container {
+  border-radius: var(--card-radius);
+}
+.cs-faq-btn {
+  border-radius: calc(var(--card-radius) - 6px);
+}
+
+// Contact form fields (contact page and personal portfolio footer)
+.cs-contact-form select,
+.cs-contact-form input:not([type="checkbox"]),
+.cs-contact-form textarea {
+  border-radius: calc(var(--card-radius) - 8px);
+}

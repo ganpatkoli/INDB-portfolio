@@ -1,0 +1,376 @@
+@use "../default/mixins" as *;
+@use "../default/color-variable" as *;
+@use "stroke-text";
+
+/*--------------------------------------------------------------
+09__About Section & Page Style
+----------------------------------------------------------------*/
+.cs-about-content {
+  max-width: 90%;
+  .about-title {
+    padding-bottom: 2rem;
+  }
+  .cs-about-text {
+    padding-bottom: 1rem;
+  }
+}
+.cs-about-image {
+  .cs-top-image {
+    margin-top: -300px;
+    margin-left: -20px;
+  }
+}
+.cs-about-stock {
+  margin-top: 1rem;
+  width: 135px;
+  height: 1px;
+  background: #ff8a4c;
+}
+@media screen and (max-width: 991px) {
+  .cs-about-image {
+    margin-top: 2rem;
+    .cs-top-image {
+      margin-top: -300px;
+      margin-left: -20px;
+    }
+  }
+}
+
+.cs-full-width {
+  max-width: 1520px;
+}
+.title-left {
+  span {
+    color: $primary;
+  }
+}
+
+.skills-divider {
+  width: 100%;
+  height: 2px;
+  background-color: $primary;
+  margin-top: 1.5rem;
+}
+.cs-skill-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  .cs-skill-item {
+    max-width: 535px;
+    margin-top: 3rem;
+    span {
+      color: $primary;
+    }
+  }
+}
+.skill-title {
+  padding-bottom: 1rem;
+  padding-top: 0.5rem;
+  a {
+    h2 {
+      color: $white-text;
+      transition: all 0.4s ease-in-out;
+    }
+  }
+}
+.skill-title:hover {
+  a {
+    h2 {
+      color: $primary;
+    }
+  }
+}
+@media screen and (max-width: 991px) {
+  .cs-skills-wrapper {
+    max-width: 690px;
+    margin: auto;
+  }
+}
+@media screen and (max-width: 767px) {
+  .cs-skills-wrapper {
+    max-width: 550px !important;
+  }
+}
+
+.feature-circle {
+  margin-top: 3rem;
+  display: flex;
+  .cirdle-mid {
+    margin: 0px -20px;
+  }
+  .feature-circle-item {
+    width: 410px;
+    height: 410px;
+    border-radius: 410px;
+    border: 1px solid $focus-bg;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+.feature-items {
+  margin-top: 5rem;
+  .feature-item {
+    margin-top: 3rem;
+    display: flex;
+    justify-content: space-between;
+    .cs-feature-title {
+      span {
+        color: $primary;
+      }
+    }
+    .cs-feature-text {
+      max-width: 850px;
+      margin-top: 1.2rem;
+    }
+  }
+}
+@media screen and (max-width: 1199px) {
+  .feature-circle {
+    .feature-circle-item {
+      width: 240px;
+      height: 240px;
+      h3 {
+        font-size: 26px;
+      }
+    }
+  }
+  .feature-item {
+    flex-direction: column;
+  }
+}
+@media screen and (max-width: 767px) {
+  .feature-circle {
+    .feature-circle-item {
+      display: none;
+    }
+  }
+}
+
+/*--------------------------------------------------------------
+**__About Style for home 2
+----------------------------------------------------------------*/
+// Section label: a short gradient line, then uppercase text. Used by the About statement and the
+// creative-agency section headings (see ui/eyebrow.tsx).
+.cs-about-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+  font-family: $font-heading;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: $primary;
+  span {
+    width: 56px;
+    height: 1px;
+    background: linear-gradient(90deg, $primary, transparent);
+  }
+  &.is-centered {
+    justify-content: center;
+  }
+}
+
+.cs-about-style-2.cs-about-statement {
+  padding-top: var(--section-space);
+  padding-bottom: var(--section-space);
+}
+.cs-about-style-2 {
+  // No background on purpose: the section follows the hero, which brings its own.
+  position: relative;
+
+  // Headline with photos between the words.
+  .cs-about-headline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.02em 0.24em;
+    margin: 0;
+    font-family: $font-heading;
+    font-weight: 800;
+    font-size: var(--fs-display-lg);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    color: $white-text;
+  }
+  .cs-about-chunk {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28em;
+  }
+  .cs-about-word {
+    &.is-outline {
+      @extend .stroke-text;
+    }
+    &.is-gradient {
+      background: linear-gradient(100deg, $primary 0%, #b9f7a0 55%, $secondary 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+  }
+  .cs-about-pill {
+    position: relative;
+    flex: none;
+    width: 1.8em;
+    height: 0.7em;
+    overflow: hidden;
+    border-radius: 999px;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.2),
+      0 18px 40px rgba(0, 0, 0, 0.35);
+    img {
+      object-fit: cover;
+      object-position: 50% 30%;
+      transition: transform 0.9s ease;
+    }
+    &:hover img {
+      transform: scale(1.12);
+    }
+  }
+  .cs-about-star {
+    flex: none;
+    width: 0.42em;
+    height: 0.42em;
+    fill: $secondary;
+    animation: cs-about-spin 14s linear infinite;
+  }
+
+  // One row under the headline: intro text, numbered highlights, call to action.
+  .cs-about-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) auto;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+    padding-top: clamp(1.75rem, 3vw, 2.75rem);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .cs-about-lead {
+    margin: 0;
+    font-size: clamp(16px, 1.2vw, 18px);
+    line-height: 1.75;
+    color: $body-text;
+  }
+  .cs-about-points {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: about-point;
+    li {
+      display: flex;
+      align-items: baseline;
+      gap: 1.25rem;
+      padding: 1.05rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: $font-heading;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: $title-text;
+      counter-increment: about-point;
+      &:first-child {
+        padding-top: 0;
+      }
+      &::before {
+        content: "0" counter(about-point);
+        flex: none;
+        font-size: 13px;
+        letter-spacing: 0.12em;
+        color: $primary;
+      }
+    }
+  }
+  .cs-about-cta {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 15px; // the button wrapper uses a -15px margin; keep it inside the grid
+  }
+}
+
+@keyframes cs-about-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media screen and (max-width: 1199px) {
+  .cs-about-style-2 {
+    .cs-about-bottom {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .cs-about-cta {
+      grid-column: 1 / -1;
+      justify-content: flex-start;
+    }
+  }
+}
+@media screen and (max-width: 767px) {
+  .cs-about-style-2 {
+    .cs-about-bottom {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-about-style-2 .cs-about-star {
+    animation: none;
+  }
+}
+
+/*--------------------------------------------------------------
+**__About Style for home 3
+----------------------------------------------------------------*/
+.cs-about-style-3 {
+  background-color: $dark;
+  .cs-about-content {
+    text-align: left;
+    max-width: 100%;
+    .about-title {
+      padding-bottom: 15px;
+      h2 {
+        font-size: 42px;
+      }
+    }
+  }
+  .fun-items-style-3 {
+    max-width: 500px;
+    margin-bottom: 2rem;
+    .fun-item {
+      .fun-content {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        .counter {
+          margin-right: 1.5rem;
+          span {
+            font-size: 60px;
+          }
+        }
+      }
+    }
+  }
+}
+.pp-about-ex {
+  .fun-content {
+    .counter {
+      span {
+        font-size: 80px;
+      }
+    }
+  }
+  h4 {
+    font-family: $font-body;
+    color: $white-text;
+    text-transform: uppercase;
+  }
+}
+.cs-item-bottom {
+  align-items: flex-end;
+}

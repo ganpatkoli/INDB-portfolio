@@ -1,0 +1,52 @@
+// Global stylesheet entry. Order matches the original template cascade.
+@use "vendor/bootstrap-grid";
+@use "default/color-variable";
+@use "default/typography";
+@use "common/stroke-text";
+@use "common/general";
+@use "common/header";
+@use "common/footer";
+@use "common/spacing";
+@use "common/hero-breadcrumb";
+@use "common/cta";
+@use "common/landing";
+@use "common/hero-home";
+@use "common/about-modern";
+@use "common/about-unique";
+@use "common/services-page";
+@use "common/portfolio-page";
+@use "common/blog-page";
+@use "common/contact-page";
+@use "common/outsource-page";
+@use "common/staffing-page";
+@use "common/sections-unique";
+@use "common/enquiry-popup";
+@use "common/services-showcase";
+@use "common/blog";
+@use "common/about";
+@use "common/smooth-scroll";
+@use "common/about-duo";
+@use "common/about-intro";
+@use "common/funfact";
+@use "common/stats";
+@use "common/marquee";
+@use "common/pricing";
+@use "common/booking";
+@use "shortcode/project";
+@use "shortcode/error404";
+@use "shortcode/feature-video";
+@use "shortcode/award";
+@use "common/awards-index";
+@use "shortcode/team";
+@use "shortcode/testimonial";
+@use "shortcode/contact";
+@use "shortcode/faq";
+@use "shortcode/client";
+@use "shortcode/services";
+
+@use "common/card-radius";
+@use "common/reveal";
+
+// Last on purpose: accessibility and React-port overrides win over the original partials
+@use "common/layout-shell";
+@use "common/mobile-menu";

@@ -1,0 +1,309 @@
+@use "../default/color-variable" as *;
+@use "stroke-text";
+
+/*--------------------------------------------------------------
+10b__Stats section (FunFacts)
+  Four glass cards with a cursor spotlight, outlined numerals that fill on hover,
+  and a hairline that draws in on scroll. Pure CSS apart from the pointer variables
+  set by SpotlightList. Motion is off for prefers-reduced-motion.
+----------------------------------------------------------------*/
+
+$stat-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+.stats {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  // Ambient light: a green glow top-left and a deep teal pool bottom-right.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+      radial-gradient(56rem 26rem at 10% -8%, rgba($primary, 0.11), transparent 70%),
+      radial-gradient(48rem 24rem at 96% 112%, rgba($focus-bg, 0.85), transparent 70%);
+  }
+  // Fine blueprint grid that fades out toward the edges.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 72px 72px;
+    -webkit-mask-image: radial-gradient(
+      ellipse 70% 65% at 50% 50%,
+      #000 20%,
+      transparent 78%
+    );
+    mask-image: radial-gradient(ellipse 70% 65% at 50% 50%, #000 20%, transparent 78%);
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 1.6vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stat-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(17rem, 22vw, 20rem);
+  padding: clamp(1.5rem, 2vw, 2rem);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.055),
+    rgba(255, 255, 255, 0.012) 55%
+  );
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition:
+    transform 0.6s $stat-ease,
+    border-color 0.4s ease,
+    box-shadow 0.6s ease;
+  // Spotlight fill that follows the cursor.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background: radial-gradient(
+      340px circle at var(--mx, 50%) var(--my, 0%),
+      rgba($primary, 0.17),
+      transparent 65%
+    );
+  }
+  // Spotlight on the 1px border only (the fill is masked out of the centre).
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    padding: 1px;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 0%),
+      rgba($primary, 0.9),
+      transparent 70%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+}
+
+.stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: auto;
+  padding-bottom: 1.5rem;
+}
+
+.stat-index {
+  font-family: $font-heading;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: $body-text;
+}
+
+// Ring with a dot: the small mark that sat next to the first number in the original design.
+.stat-pulse {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgba($primary, 0.55);
+  border-radius: 50%;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    margin: -2px 0 0 -2px;
+    border-radius: 50%;
+    background: $primary;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: 1px solid $primary;
+    border-radius: 50%;
+    opacity: 0;
+    animation: stat-ping 2.8s ease-out infinite;
+  }
+}
+
+.stat-figure {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.08em;
+  // DM Sans for the numerals: the Syne files bundled with the theme have overlapping
+  // contours that show up as stray lines when a glyph is drawn as an outline.
+  font-family: $font-body;
+  font-size: clamp(4rem, 6vw, 6.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.stat-digits {
+  display: inline-grid;
+  > * {
+    grid-area: 1 / 1;
+  }
+  // Outlined numeral (shared .stroke-text). On card hover the fill rises from the baseline.
+  .count {
+    @extend .stroke-text;
+    display: block;
+  }
+}
+
+.stat-ghost {
+  visibility: hidden;
+}
+
+.stat-suffix {
+  margin-top: 0.1em;
+  font-size: 0.45em;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  color: $primary;
+  text-shadow: 0 0 24px rgba($primary, 0.55);
+}
+
+.stat-rule {
+  position: relative;
+  height: 1px;
+  margin: clamp(1.25rem, 2vw, 1.75rem) 0 1.25rem;
+  background: rgba(255, 255, 255, 0.14);
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 44px;
+    height: 1px;
+    background: $primary;
+    box-shadow: 0 0 12px rgba($primary, 0.8);
+    transition: width 0.8s $stat-ease;
+  }
+}
+
+.stat-label {
+  margin: 0;
+  font-family: $font-heading;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: $title-text;
+}
+
+// Hairline along the bottom edge that draws in once the card scrolls into view.
+.stat-line {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  transform-origin: left center;
+  background: linear-gradient(90deg, $primary, rgba($primary, 0));
+  transition: transform 1.4s $stat-ease 0.35s;
+}
+
+.reveal-ready .stat-card:not(.is-revealed) .stat-line {
+  transform: scaleX(0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stat-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba($primary, 0.28);
+    box-shadow: 0 28px 60px -28px rgba($primary, 0.35);
+    &::before,
+    &::after {
+      opacity: 1;
+    }
+    .stat-digits .count {
+      @include stroke-text.stroke-text-filled;
+    }
+    .stat-rule::before {
+      width: 100%;
+    }
+  }
+}
+
+@keyframes stat-ping {
+  0% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+@media screen and (max-width: 1199px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stat-card {
+    min-height: 16rem;
+  }
+  .stat-figure {
+    font-size: clamp(4rem, 9.5vw, 6rem);
+  }
+}
+
+@media screen and (max-width: 575px) {
+  .stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stat-card {
+    min-height: 0;
+  }
+  .stat-label {
+    font-size: 13px;
+    letter-spacing: 0.14em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-card,
+  .stat-digits .count,
+  .stat-rule::before,
+  .stat-line {
+    transition: none;
+  }
+  .stat-pulse::after {
+    animation: none;
+  }
+}

@@ -1,0 +1,195 @@
+@use "../default/mixins" as *;
+@use "../default/color-variable" as *;
+
+/*--------------------------------------------------------------
+16__Testimonial Section Style
+----------------------------------------------------------------*/
+
+.testi-item {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  .testi-text {
+    h5 {
+      padding: 0rem 13.5rem;
+    }
+  }
+  .testi-client-info {
+    padding-top: 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid rgba($primary, 0.45);
+      box-shadow: 0 0 28px -8px rgba($primary, 0.45);
+      padding-bottom: 0;
+      margin-bottom: 1rem;
+    }
+  }
+}
+
+.arrow-middle {
+  position: relative;
+}
+
+.testi-arrow {
+  position: absolute;
+  bottom: 50%;
+  top: 50%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  .testi-previous-btn {
+    cursor: pointer;
+    margin-left: -50px;
+  }
+  .testi-next-btn {
+    cursor: pointer;
+    margin-right: -50px;
+  }
+}
+
+@media screen and (max-width: 1199px) {
+  .testi-text {
+    h5 {
+      padding: 0rem 2.5rem !important;
+    }
+  }
+  .testi-previous-btn {
+    margin-left: -25px !important;
+  }
+  .testi-next-btn {
+    margin-right: -25px !important;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .testi-text {
+    h5 {
+      padding: 0rem 0.5rem !important;
+    }
+  }
+  .testi-previous-btn {
+    margin-left: -50px !important;
+  }
+  .testi-next-btn {
+    margin-right: -50px !important;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .testi-text {
+    h5 {
+      padding: 0rem;
+      font-size: 20px;
+      line-height: 130%;
+    }
+  }
+}
+
+@media screen and (max-width: 450px) {
+  .testi-arrow {
+    display: none;
+  }
+}
+
+/*--------------------------------------------------------------
+**__Style for home 2
+----------------------------------------------------------------*/
+
+.cs-testi-style-2 {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: var(--section-space);
+  background-color: $dark;
+  > .container {
+    position: relative;
+    z-index: 2;
+  }
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(60% 75% at 50% 45%, #000 0%, transparent 80%);
+  }
+  // Hairline light on the top and bottom edges
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, transparent 0%, rgba($primary, 0.55) 50%, transparent 100%)
+        top / 100% 1px no-repeat,
+      linear-gradient(90deg, transparent 0%, rgba($primary, 0.22) 50%, transparent 100%)
+        bottom / 100% 1px no-repeat;
+  }
+  .testi-text h5 {
+    color: $title-text;
+    line-height: 1.55;
+  }
+  .testi-client-info {
+    h5 {
+      margin-bottom: 0;
+    }
+    img {
+      box-sizing: content-box;
+      padding: 3px;
+      margin-bottom: 1rem;
+      border-radius: 50%;
+      object-fit: cover;
+      background: linear-gradient(135deg, $primary 0%, rgba($primary, 0.25) 100%);
+      box-shadow:
+        0 0 0 6px rgba($primary, 0.08),
+        0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+  }
+  .carousel-line-btn {
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: none;
+    transition:
+      border-color 0.3s ease,
+      background 0.3s ease,
+      transform 0.3s ease;
+    &:hover {
+      border-color: rgba($primary, 0.7);
+      background: rgba($primary, 0.1);
+      transform: scale(1.06);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-testi-style-2 .carousel-line-btn {
+    transition: none;
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+.testi-cap-style-2 {
+  text-transform: uppercase;
+  background: none;
+  font-size: 18px;
+}
+
+.fs-italic {
+  font-style: italic;
+}

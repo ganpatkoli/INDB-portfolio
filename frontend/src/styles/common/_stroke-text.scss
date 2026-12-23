@@ -1,0 +1,56 @@
+@use "sass:color";
+@use "../default/color-variable" as *;
+
+/*--------------------------------------------------------------
+Stroke text (shared outlined-text style)
+  The look of the "By The Numbers" numerals, available everywhere: a thin outline in the
+  accent colour that fills from the baseline upward on hover.
+
+  In markup:   <span class="stroke-text">Hello</span>
+               hover the text itself, or add .stroke-hover to a parent so hovering the parent fills it
+               add .is-filled to keep it filled (for example on touch screens)
+  In Sass:     .my-title { @extend .stroke-text; --stroke-width: 0.02em; }
+               .my-card:hover .my-title { @include stroke-text-filled; }
+
+  Tune one element with CSS variables (all optional):
+    --stroke-width     outline thickness, px or em (default 1px)
+    --stroke-color     outline colour (default the accent colour)
+    --stroke-fill      fill painted on hover, any background image (default accent to teal)
+    --stroke-duration  fill speed (default 0.8s)
+----------------------------------------------------------------*/
+$stroke-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+$stroke-fill: linear-gradient(
+  180deg,
+  $primary 0%,
+  color.mix($primary, $focus-bg, 55%) 100%
+);
+
+@mixin stroke-text-filled {
+  background-size: 100% 100%;
+}
+
+.stroke-text {
+  color: transparent;
+  -webkit-text-stroke: var(--stroke-width, 1px) var(--stroke-color, #{$primary});
+  // The fill starts at zero height; hover grows it up from the baseline.
+  background: var(--stroke-fill, #{$stroke-fill}) no-repeat 0 100% / 100% 0%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  // Keeps the fill whole when the text wraps onto a second line.
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size var(--stroke-duration, 0.8s) $stroke-ease;
+  &:hover,
+  &.is-filled {
+    @include stroke-text-filled;
+  }
+}
+.stroke-hover:hover .stroke-text {
+  @include stroke-text-filled;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stroke-text {
+    transition: none;
+  }
+}
