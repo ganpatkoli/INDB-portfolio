@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isName, isPhone, NAME_MESSAGE, PHONE_MESSAGE } from "../../shared/rules.js";
+import { isName, isPhone, NAME_MESSAGE, PHONE_MESSAGE } from "../shared/rules.js";
 
 // eslint-disable-next-line no-control-regex
 const CONTROL_CHARACTERS = /[\u0000-\u001F\u007F]/;

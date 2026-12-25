@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { hasLetter, isName, isPhone, NAME_MESSAGE, PHONE_MESSAGE } from "../../shared/rules.js";
+import { hasLetter, isName, isPhone, NAME_MESSAGE, PHONE_MESSAGE } from "../shared/rules.js";
 
 const text = (label, min, max) =>
   z

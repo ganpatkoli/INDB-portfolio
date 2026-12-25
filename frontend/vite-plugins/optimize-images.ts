@@ -145,7 +145,7 @@ export function optimizeImages(options: OptimizeImagesOptions = {}): Plugin {
 
     const publicDir = config.publicDir || path.join(config.root, "public");
     const imagesDir = path.join(publicDir, "images");
-    const cacheDir = path.join(config.cacheDir, "portnew-images");
+    const cacheDir = path.join(config.cacheDir, "indb-react-images");
     await mkdir(cacheDir, { recursive: true });
 
     const sources = (await listFiles(imagesDir))
@@ -281,7 +281,7 @@ export function optimizeImages(options: OptimizeImagesOptions = {}): Plugin {
   }
 
   return {
-    name: "portnew:optimize-images",
+    name: "indb-react:optimize-images",
 
     configResolved(resolved) {
       config = resolved;
