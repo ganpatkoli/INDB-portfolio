@@ -10,8 +10,8 @@ export default defineConfig({
   plugins: [react(), optimizeImages()],
   server: {
     proxy: {
-      "/api": "http://localhost:3001",
-      "/uploads": "http://localhost:3001",
+      "/api": "https://v1.api.indbtechsolution.com/",
+      "/uploads": "https://v1.api.indbtechsolution.com/",
     },
   },
   resolve: {

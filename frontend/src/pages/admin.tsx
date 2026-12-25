@@ -1,3 +1,4 @@
+import { apiFetch } from "@/lib/api";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { AdminLogin } from "@/components/admin/admin-login";
@@ -41,7 +42,7 @@ export function Component() {
   }
 
   useEffect(() => {
-    fetch("/api/admin/me")
+    apiFetch("/api/admin/me")
       .then((response) => (response.ok ? (response.json() as Promise<AdminUser>) : null))
       .then(setAdmin)
       .catch(() => setAdmin(null))
@@ -66,7 +67,6 @@ export function Component() {
 
   return (
     <AdminShell
-      admin={admin}
       activeTab={tab}
       counts={counts}
       onSelectTab={selectTab}

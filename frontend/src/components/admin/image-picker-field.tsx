@@ -1,3 +1,4 @@
+import { assetUrl } from "@/lib/api";
 import { useState } from "react";
 import { adminApi, adminUpload, type MediaRow } from "@/lib/admin-api";
 import { AdminIcon } from "./admin-icons";
@@ -56,7 +57,7 @@ export function ImagePickerField({
       <span className="admin-field-label">{label}</span>
       <div className="admin-image-picker">
         {showPreview ? (
-          <img className="admin-image-preview" src={value} alt="" />
+          <img className="admin-image-preview" src={assetUrl(value)} alt="" />
         ) : (
           <div className="admin-image-placeholder" aria-hidden="true">
             <AdminIcon id="media" />
@@ -132,7 +133,7 @@ export function ImagePickerField({
                     setLibraryOpen(false);
                   }}
                 >
-                  <img src={item.url} alt="" />
+                  <img src={assetUrl(item.url)} alt="" />
                   <span>{item.name}</span>
                 </button>
               ))}

@@ -1,3 +1,4 @@
+import { apiFetch } from "@/lib/api";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { useLiveErrors } from "./use-live-errors";
 
@@ -25,7 +26,7 @@ function useStaffingForm(url: string, asJson: boolean) {
     setErrors({});
     setFailure("");
     try {
-      const response = await fetch(url, {
+      const response = await apiFetch(url, {
         method: "POST",
         ...(asJson
           ? { headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(data)) }

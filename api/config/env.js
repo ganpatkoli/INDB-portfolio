@@ -9,6 +9,8 @@ if (!databaseUrl) {
 export const env = {
   port: Number(process.env.PORT || 3003),
   databaseUrl,
+  /** Site addresses that may show a CV preview in a frame. */
+  siteOrigins: (process.env.SITE_ORIGINS || "https://indbtechsolution.com https://www.indbtechsolution.com https://indbtechsolutions.com").trim(),
   cookieName: "admin_session",
   cookieSecure: process.env.COOKIE_SECURE === "true",
   sessionMaxAgeMs: 7 * 24 * 60 * 60 * 1000,

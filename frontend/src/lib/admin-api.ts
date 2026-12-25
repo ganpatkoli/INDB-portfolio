@@ -1,3 +1,4 @@
+import { apiFetch } from "@/lib/api";
 export interface AdminUser {
   id: string;
   name: string;
@@ -131,7 +132,7 @@ export const ADMIN_SETTING_KEYS = [
 ] as const;
 
 export async function adminApi<T>(url: string, options?: RequestInit): Promise<T> {
-  const response = await fetch(url, {
+  const response = await apiFetch(url, {
     ...options,
     headers: { "Content-Type": "application/json", ...options?.headers },
   });
@@ -145,7 +146,7 @@ export async function adminApi<T>(url: string, options?: RequestInit): Promise<T
 export async function adminUpload(file: File): Promise<MediaRow> {
   const form = new FormData();
   form.append("file", file);
-  const response = await fetch("/api/admin/media", { method: "POST", body: form });
+  const response = await apiFetch("/api/admin/media", { method: "POST", body: form });
   if (!response.ok) {
     const body = (await response.json().catch(() => null)) as { error?: string } | null;
     throw new Error(body?.error || "Upload failed");

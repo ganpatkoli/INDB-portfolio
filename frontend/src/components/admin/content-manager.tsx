@@ -364,9 +364,9 @@ export function ContentManager({ fixed }: { fixed?: string } = {}) {
                         </div>
                       </div>
                     </td>
-                    <td className="admin-table-summary">{summary || "—"}</td>
-                    <td className="admin-table-order">#{row.sort_order ?? 0}</td>
-                    <td>
+                    <td className="admin-table-summary" data-label="Summary">{summary || "—"}</td>
+                    <td className="admin-table-order" data-label="Order">#{row.sort_order ?? 0}</td>
+                    <td data-label="Status">
                       <StatusBadge status={row.published ? "published" : "draft"} />
                     </td>
                     <td className="align-right">

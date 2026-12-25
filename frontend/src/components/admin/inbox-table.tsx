@@ -85,7 +85,7 @@ export function InboxTable<Row extends { id: string; status: string }>({
               <Fragment key={row.id}>
                 <tr className={row.status === "new" ? "is-new" : undefined}>
                   {columns.map((column) => (
-                    <td key={column.label} className={column.className}>
+                    <td key={column.label} className={column.className} data-label={column.label}>
                       {column.cell(row)}
                     </td>
                   ))}

@@ -1,3 +1,4 @@
+import { assetUrl } from "@/lib/api";
 import { useState } from "react";
 import { adminApi, adminUpload, type MediaRow } from "@/lib/admin-api";
 import { AdminPageHeader, AlertBanner, EmptyState, SearchToolbar } from "./admin-ui";
@@ -75,7 +76,7 @@ export function MediaManager() {
       <div className="media-grid">
         {filtered.map((item) => (
           <article key={item.id}>
-            <img src={item.url} alt="" />
+            <img src={assetUrl(item.url)} alt="" />
             <div>
               <strong>{item.name}</strong>
               <small className="media-meta">{formatBytes(item.size_bytes)}</small>

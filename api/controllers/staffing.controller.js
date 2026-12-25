@@ -65,7 +65,8 @@ export async function downloadCv(req, res) {
   const file = path.join(env.cvDir, path.basename(rows[0].cv_file));
   if (req.query.inline === "1" && file.endsWith(".pdf")) {
     // The default policy blocks the browser's PDF viewer; only our own pages may frame it.
-    res.set("Content-Security-Policy", "frame-ancestors 'self'");
+    res.set("Content-Security-Policy", `frame-ancestors 'self' ${env.siteOrigins}`);
+    res.removeHeader("X-Frame-Options");
     res.set("Content-Disposition", "inline");
     return res.type("application/pdf").sendFile(file);
   }

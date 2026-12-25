@@ -1,10 +1,10 @@
+import { apiFetch } from "@/lib/api";
 import { useState, type ReactNode } from "react";
 import { useLocation } from "react-router";
 import { ADMIN_PAGES } from "@/lib/admin-tree";
 import {
   ADMIN_NAV,
   type AdminTabId,
-  type AdminUser,
   type OverviewStats,
 } from "@/lib/admin-api";
 import { AdminIcon } from "./admin-icons";
@@ -17,14 +17,12 @@ const NAV_GROUPS: ReadonlyArray<{ title: string; ids: AdminTabId[] }> = [
 ];
 
 export function AdminShell({
-  admin,
   activeTab,
   counts,
   onSelectTab,
   onLogout,
   children,
 }: {
-  admin: AdminUser;
   activeTab: AdminTabId;
   counts?: OverviewStats;
   onSelectTab: (tab: AdminTabId, query?: string) => void;
@@ -39,9 +37,17 @@ export function AdminShell({
   const [openPage, setOpenPage] = useState<string | null>(null);
   const expanded = openPage ?? activePage;
   const [advanced, setAdvanced] = useState(false);
+  /** The sidebar is a slide-in drawer on phones and tablets. */
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  /** Opens a screen and puts the drawer away. */
+  function select(tab: AdminTabId, query?: string) {
+    setMenuOpen(false);
+    onSelectTab(tab, query);
+  }
 
   async function logout() {
-    await fetch("/api/admin/logout", { method: "POST" }).catch(() => undefined);
+    await apiFetch("/api/admin/logout", { method: "POST" }).catch(() => undefined);
     onLogout();
   }
 
@@ -69,7 +75,7 @@ export function AdminShell({
                     key={item.id}
                     type="button"
                     className={activeTab === item.id ? "active" : ""}
-                    onClick={() => onSelectTab(item.id)}
+                    onClick={() => select(item.id)}
                     title={item.label}
                   >
                     <span className="admin-nav-icon">
@@ -92,8 +98,12 @@ export function AdminShell({
       : (ADMIN_NAV.find((item) => item.id === activeTab)?.label ?? "Dashboard");
 
   return (
-    <div className={`admin-shell ${collapsed ? "collapsed" : ""}`}>
-      <aside className="admin-sidebar">
+    <div
+      className={`admin-shell ${collapsed ? "collapsed" : ""}${menuOpen ? " menu-open" : ""}`}
+      onKeyDown={(event) => event.key === "Escape" && setMenuOpen(false)}
+    >
+      {menuOpen ? <button type="button" className="admin-scrim" aria-label="Close menu" onClick={() => setMenuOpen(false)} /> : null}
+      <aside className="admin-sidebar" id="admin-menu">
         <AdminBrand compact={collapsed} />
         <nav aria-label="Admin sections">
           {NAV_GROUPS.slice(0, 1).map(renderGroup)}
@@ -127,7 +137,7 @@ export function AdminShell({
                               key={section.id}
                               type="button"
                               className={on ? "active" : ""}
-                              onClick={() => onSelectTab("pages", `?page=${page.id}&section=${section.id}`)}
+                              onClick={() => select("pages", `?page=${page.id}&section=${section.id}`)}
                             >
                               {section.label}
                             </button>
@@ -150,7 +160,7 @@ export function AdminShell({
               {advanced && (
                 <div className="admin-nav-sub">
                   {(["content", "settings"] as AdminTabId[]).map((id) => (
-                    <button key={id} type="button" className={activeTab === id ? "active" : ""} onClick={() => onSelectTab(id)}>
+                    <button key={id} type="button" className={activeTab === id ? "active" : ""} onClick={() => select(id)}>
                       {ADMIN_NAV.find((n) => n.id === id)?.label}
                     </button>
                   ))}
@@ -171,6 +181,19 @@ export function AdminShell({
       <section className="admin-main">
         <header className="admin-topbar">
           <div className="admin-topbar-left">
+            <button
+              type="button"
+              className="admin-burger"
+              aria-label="Menu"
+              aria-controls="admin-menu"
+              aria-expanded={menuOpen}
+              onClick={() => {
+                setCollapsed(false);
+                setMenuOpen((value) => !value);
+              }}
+            >
+              ☰
+            </button>
             <div className="admin-breadcrumb">
               <span>INDB Studio</span>
               <span>/</span>
@@ -178,16 +201,9 @@ export function AdminShell({
             </div>
           </div>
           <div className="admin-topbar-actions">
-            <div className="admin-user-pill">
-              <span className="admin-user-dot" aria-hidden="true" />
-              <div>
-                <small>{admin.role}</small>
-                <strong>{admin.name}</strong>
-              </div>
-            </div>
             <a className="admin-ghost-link" href="/" target="_blank" rel="noreferrer">
               <AdminIcon id="external" />
-              View site
+              <span>View site</span>
             </a>
             <button type="button" className="admin-secondary" onClick={logout}>
               Logout

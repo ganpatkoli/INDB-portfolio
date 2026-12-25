@@ -1,3 +1,4 @@
+import { apiUrl } from "@/lib/api";
 import { useEffect } from "react";
 
 export interface Applicant {
@@ -8,7 +9,7 @@ export interface Applicant {
 
 /** A full screen view of one applicant's CV. */
 export function CvPreview({ applicant, onClose }: { applicant: Applicant; onClose: () => void }) {
-  const url = `/api/admin/applications/${applicant.id}/cv`;
+  const url = apiUrl(`/api/admin/applications/${applicant.id}/cv`);
   const isPdf = /\.pdf$/i.test(applicant.cv_name ?? "");
 
   useEffect(() => {

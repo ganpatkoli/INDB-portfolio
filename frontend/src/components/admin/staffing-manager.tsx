@@ -1,3 +1,4 @@
+import { apiUrl } from "@/lib/api";
 import { useState } from "react";
 import { adminApi } from "@/lib/admin-api";
 import { CvPreview, type Applicant } from "./cv-preview";
@@ -68,7 +69,7 @@ export function StaffingManager({ kind }: { kind: "requirements" | "applications
                     ["Portfolio", (r) => r.portfolio],
                     ["Message", (r) => r.message],
                     ["CV file", (r) => r.cv_name],
-                    ["CV link (admin login needed)", (r) => `${window.location.origin}/api/admin/applications/${r.id}/cv`],
+                    ["CV link (admin login needed)", (r) => new URL(apiUrl(`/api/admin/applications/${r.id}/cv`), window.location.origin).href],
                     ["Status", (r) => r.status],
                     ["Received", (r) => csvDate(r.created_at)],
                   ]
@@ -119,7 +120,7 @@ export function StaffingManager({ kind }: { kind: "requirements" | "applications
                           Preview
                         </button>
                         {item.cv_name ? (
-                          <a className="admin-mini-btn" href={`/api/admin/applications/${item.id}/cv`} title={String(item.cv_name)}>
+                          <a className="admin-mini-btn" href={apiUrl(`/api/admin/applications/${item.id}/cv`)} title={String(item.cv_name)}>
                             Download
                           </a>
                         ) : null}

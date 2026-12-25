@@ -1,3 +1,4 @@
+import { apiUrl } from "@/lib/api";
 import { siteConfig } from "@/lib/site-config";
 import type { MailText } from "@/lib/mail-text";
 
@@ -34,8 +35,7 @@ export async function submitForm(
   fields: Record<string, string>,
   mail: MailText,
 ): Promise<SubmitResult> {
-  const endpoint = import.meta.env.VITE_FORM_ENDPOINT?.trim();
-  if (!endpoint) return { status: "not-configured" };
+  const endpoint = import.meta.env.VITE_FORM_ENDPOINT?.trim() || "/api/forms";
 
   const accessKey = import.meta.env.VITE_FORM_ACCESS_KEY?.trim();
   const payload: Record<string, string> = {
@@ -48,7 +48,7 @@ export async function submitForm(
   };
 
   try {
-    const response = await fetch(endpoint, {
+    const response = await fetch(apiUrl(endpoint), {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(payload),

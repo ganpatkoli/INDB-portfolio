@@ -16,6 +16,7 @@
  * and Bing run. The titles, descriptions and previews come from `src/lib/page-seo.ts`, the
  * same file the pages use, so the two never disagree.
  */
+import { API_ORIGIN } from "../src/lib/api";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { getSiteRoutes, organizationLd, seo, type JsonLdData } from "@/lib/page-seo";
@@ -62,15 +63,17 @@ function contentSecurityPolicy(): string {
   const endpoint = import.meta.env.VITE_FORM_ENDPOINT?.trim() ?? "";
   // A relative endpoint such as /api/forms is already covered by 'self'.
   const formOrigin = /^https?:\/\//.test(endpoint) ? new URL(endpoint).origin : "";
+  const api = API_ORIGIN ? ` ${API_ORIGIN}` : "";
   return [
     "default-src 'self'",
     "script-src 'self'",
     // React and Swiper set inline style attributes, so styles need 'unsafe-inline'.
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:",
+    `img-src 'self' data: blob:${api}`,
     "font-src 'self'",
-    `connect-src 'self'${formOrigin ? ` ${formOrigin}` : ""}`,
-    "frame-src 'none'",
+    `connect-src 'self'${api}${formOrigin ? ` ${formOrigin}` : ""}`,
+    // The admin panel shows uploaded CVs from the API in a frame.
+    `frame-src ${API_ORIGIN || "'none'"}`,
     "base-uri 'self'",
     "form-action 'self'",
     "object-src 'none'",
