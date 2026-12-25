@@ -7,7 +7,7 @@ if (!databaseUrl) {
 }
 
 export const env = {
-  port: Number(process.env.PORT || 3001),
+  port: Number(process.env.PORT || 3003),
   databaseUrl,
   cookieName: "admin_session",
   cookieSecure: process.env.COOKIE_SECURE === "true",
