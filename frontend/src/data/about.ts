@@ -21,7 +21,7 @@ export const aboutBlock: AboutBlock = {
     ringText: "Years of craft \u2022 Creative studio \u2022 ",
   },
   signature: { name: "Alex Morgan", role: "Founder & Creative Director" },
-  cta: { label: "Meet the team", href: "/team" },
+  cta: { label: "Contact us", href: "/contact-us" },
 };
 
 /** Numbered skill rows. Each links to the services page. */
@@ -77,6 +77,6 @@ export const aboutFeature: VideoFeatureContent = {
   text: "Our designers, developers and strategists bring more than a decade of shared experience across startups, agencies and global brands, and we apply that depth to every brief.",
   buttonLabel: "View Projects",
   buttonHref: "/portfolio",
-  backgroundImage: "/images/background-fixed.webp",
-  thumbnailImage: "/images/video-thumbnail.jpg",
+  backgroundImage: "",
+  thumbnailImage: "",
 };

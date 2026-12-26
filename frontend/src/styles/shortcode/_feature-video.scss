@@ -10,7 +10,6 @@
   min-width: 100%;
 }
 .cs-feature {
-  @include bg-image("/images/background-fixed.webp");
   background-attachment: fixed;
   background-position: center;
   background-repeat: no-repeat;

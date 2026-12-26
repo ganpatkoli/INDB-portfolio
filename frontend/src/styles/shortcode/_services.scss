@@ -462,13 +462,11 @@ __Services Style 3
 }
 
 .image {
-  @include bg-image("/images/member-1.jpg");
   height: 500px;
   width: 500px;
 }
 
 .image2 {
-  @include bg-image("/images/member-1.jpg");
   height: 500px;
   width: 500px;
 }

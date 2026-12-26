@@ -71,12 +71,8 @@ export async function seedDatabase() {
       articleMod,
       awardsMod,
       bookingMod,
-      clientsMod,
-      comingSoonMod,
       contactMod,
       ctaMod,
-      digitalServicesMod,
-      faqGroupsMod,
       faqsMod,
       funFactsMod,
       homeContentMod,
@@ -87,8 +83,6 @@ export async function seedDatabase() {
       projectsMod,
       serviceDetailsMod,
       servicesMod,
-      teamProfileMod,
-      teamMod,
       testimonialsMod,
       siteConfigMod,
     ] = await Promise.all([
@@ -96,12 +90,8 @@ export async function seedDatabase() {
       vite.ssrLoadModule("/src/data/article.ts"),
       vite.ssrLoadModule("/src/data/awards.ts"),
       vite.ssrLoadModule("/src/data/booking.ts"),
-      vite.ssrLoadModule("/src/data/clients.ts"),
-      vite.ssrLoadModule("/src/data/coming-soon.ts"),
       vite.ssrLoadModule("/src/data/contact.ts"),
       vite.ssrLoadModule("/src/data/cta.ts"),
-      vite.ssrLoadModule("/src/data/digital-services.ts"),
-      vite.ssrLoadModule("/src/data/faq-groups.ts"),
       vite.ssrLoadModule("/src/data/faqs.ts"),
       vite.ssrLoadModule("/src/data/fun-facts.ts"),
       vite.ssrLoadModule("/src/data/home-content.ts"),
@@ -112,8 +102,6 @@ export async function seedDatabase() {
       vite.ssrLoadModule("/src/data/projects.ts"),
       vite.ssrLoadModule("/src/data/service-details.ts"),
       vite.ssrLoadModule("/src/data/services.ts"),
-      vite.ssrLoadModule("/src/data/team-profile.ts"),
-      vite.ssrLoadModule("/src/data/team.ts"),
       vite.ssrLoadModule("/src/data/testimonials.ts"),
       vite.ssrLoadModule("/src/lib/site-config.ts"),
     ]);
@@ -130,12 +118,6 @@ export async function seedDatabase() {
       projectDetailsMod.projectDetails,
       projectDetailsMod.defaultProjectDetail,
     );
-    await upsertContent("team", teamMod.team);
-    await upsertRecordMap(
-      "team_profiles",
-      teamProfileMod.teamProfiles,
-      teamProfileMod.defaultTeamProfile,
-    );
     await upsertContent("posts", postsMod.posts);
     await upsertRecordMap(
       "article_details",
@@ -148,12 +130,8 @@ export async function seedDatabase() {
       "faqs",
       faqsMod.faqs.map((item) => ({ slug: item.id, data: item })),
     );
-    await upsertContent("faq_groups", faqGroupsMod.faqGroups);
     await upsertContent("testimonials", testimonialsMod.testimonials);
     await upsertContent("process_steps", processMod.processSteps);
-    await upsertContent("clients", clientsMod.clients);
-    await upsertContent("digital_clients", clientsMod.digitalClients);
-    await upsertContent("digital_services", digitalServicesMod.digitalServices);
     await upsertContent("about_skills", aboutMod.aboutSkills);
     await upsertContent("about_values", aboutMod.aboutValues);
 
@@ -204,7 +182,6 @@ export async function seedDatabase() {
       budgetOptions: contactMod.budgetOptions,
     });
     await upsertSetting("cta", ctaMod.ctaContent);
-    await upsertSetting("coming_soon", comingSoonMod.comingSoon);
   } finally {
     await vite.close();
   }

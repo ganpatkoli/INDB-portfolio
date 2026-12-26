@@ -15,7 +15,7 @@ export const bookingContent: BookingContent = {
   host: {
     name: "Albert Wick",
     role: "UI/UX Designer",
-    image: "/images/member-1.jpg",
+    image: "",
     note: "Usually replies within one working day",
   },
   details: ["30 to 60 minutes", "Video call on Google Meet", "Free, with no obligation"],

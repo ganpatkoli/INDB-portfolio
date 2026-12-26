@@ -23,13 +23,6 @@ export function buildContactMail(input: ContactInput): MailText {
   };
 }
 
-export function buildSubscribeMail(email: string): MailText {
-  return {
-    subject: "New launch-list signup from the Coming Soon page",
-    text: `Email: ${email}\n\nAdded from the Coming Soon page.`,
-  };
-}
-
 /** Details of a booked call, already checked and formatted. */
 export interface BookingMailDetails {
   input: BookingInput;

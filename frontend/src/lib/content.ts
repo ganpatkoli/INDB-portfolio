@@ -2,10 +2,7 @@ import { aboutBlock, aboutFeature, aboutSkills, aboutValues } from "@/data/about
 import { articleDetails, defaultArticleDetail } from "@/data/article";
 import { awards } from "@/data/awards";
 import { bookingContent } from "@/data/booking";
-import { comingSoon, type ComingSoonContent } from "@/data/coming-soon";
 import { contactInfo, liveChat, serviceOptions, budgetOptions } from "@/data/contact";
-import { clients, digitalClients } from "@/data/clients";
-import { digitalServices } from "@/data/digital-services";
 import {
   aboutParagraphs,
   aboutStatement,
@@ -16,15 +13,12 @@ import {
 import { defaultProjectDetail, projectDetails } from "@/data/project-details";
 import { defaultServiceDetail, serviceDetails } from "@/data/service-details";
 import { faqs } from "@/data/faqs";
-import { faqGroups } from "@/data/faq-groups";
 import { funFacts } from "@/data/fun-facts";
 import { posts } from "@/data/posts";
 import { pricingContent } from "@/data/pricing";
 import { processSteps } from "@/data/process";
 import { projects } from "@/data/projects";
 import { services } from "@/data/services";
-import { team } from "@/data/team";
-import { defaultTeamProfile, teamProfiles } from "@/data/team-profile";
 import { testimonials } from "@/data/testimonials";
 import { cmsGet, cmsGetOne, cmsGetSetting } from "@/lib/cms";
 import type {
@@ -36,12 +30,9 @@ import type {
   AboutValue,
   ProjectDetailContent,
   ServiceDetailContent,
-  TeamProfile,
   VideoFeatureContent,
   Award,
   BookingContent,
-  Client,
-  FaqGroup,
   FaqItem,
   FunFact,
   Post,
@@ -49,8 +40,6 @@ import type {
   ProcessStep,
   Project,
   Service,
-  ServiceHighlight,
-  TeamMember,
   Testimonial,
 } from "@/types/content";
 
@@ -140,18 +129,6 @@ export async function getProjectBySlug(slug: string): Promise<Project | undefine
   );
 }
 
-export async function getTeam(limit?: number): Promise<TeamMember[]> {
-  const rows = await cmsGet<TeamMember[]>("team", team);
-  return limit ? rows.slice(0, limit) : rows;
-}
-
-export async function getTeamMemberBySlug(slug: string): Promise<TeamMember | undefined> {
-  return cmsGetOne<TeamMember>(
-    `team/${slug}`,
-    team.find((member) => member.slug === slug),
-  );
-}
-
 export async function getServices(): Promise<Service[]> {
   return cmsGet<Service[]>("services", services);
 }
@@ -175,28 +152,12 @@ export async function getFaqs(): Promise<FaqItem[]> {
   return cmsGet<FaqItem[]>("faqs", faqs);
 }
 
-export async function getFaqGroups(): Promise<FaqGroup[]> {
-  return cmsGet<FaqGroup[]>("faq_groups", faqGroups);
-}
-
 export async function getTestimonials(): Promise<Testimonial[]> {
   return cmsGet<Testimonial[]>("testimonials", testimonials);
 }
 
 export async function getProcessSteps(): Promise<ProcessStep[]> {
   return cmsGet<ProcessStep[]>("process_steps", processSteps);
-}
-
-export async function getClients(): Promise<Client[]> {
-  return cmsGet<Client[]>("clients", clients);
-}
-
-export async function getDigitalClients(): Promise<Client[]> {
-  return cmsGet<Client[]>("digital_clients", digitalClients);
-}
-
-export async function getDigitalServices(): Promise<ServiceHighlight[]> {
-  return cmsGet<ServiceHighlight[]>("digital_services", digitalServices);
 }
 
 export async function getAboutContent(): Promise<{
@@ -256,19 +217,6 @@ export async function getProjectDetail(
   return defaultCms ?? fallback;
 }
 
-/** Member profile: default contact block with the member's own entry laid over it. */
-export async function getTeamProfile(slug: string): Promise<TeamProfile | undefined> {
-  const member = await getTeamMemberBySlug(slug);
-  if (!member) return undefined;
-  const fallback = { ...defaultTeamProfile, ...teamProfiles[slug] };
-  const [defaultCms, memberCms] = await Promise.all([
-    cmsGetOne<TeamProfile>("team_profiles/default", undefined),
-    cmsGetOne<Partial<TeamProfile>>(`team_profiles/${slug}`, undefined),
-  ]);
-  if (!defaultCms && !memberCms) return fallback;
-  return { ...(defaultCms ?? defaultTeamProfile), ...memberCms };
-}
-
 /** Plans, comparison table, add-ons and questions for the Pricing page. */
 export async function getPricingContent(): Promise<PricingContent> {
   return cmsGetSetting<PricingContent>("pricing", pricingContent);
@@ -290,7 +238,3 @@ export async function getHomeContent() {
   });
 }
 
-/** Countdown, features, and launch-list copy for the Coming Soon page. */
-export async function getComingSoonContent(): Promise<ComingSoonContent> {
-  return cmsGetSetting<ComingSoonContent>("coming_soon", comingSoon);
-}

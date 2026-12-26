@@ -16,20 +16,15 @@ import { useAsyncResource } from "./use-async-resource";
 const PRIMARY_SECTIONS = [
   { id: "services", label: "Services", singular: "Service" },
   { id: "projects", label: "Portfolio", singular: "Project" },
-  { id: "team", label: "Team", singular: "Member" },
   { id: "posts", label: "Blog", singular: "Article" },
   { id: "testimonials", label: "Testimonials", singular: "Testimonial" },
   { id: "faqs", label: "FAQs", singular: "FAQ" },
 ] as const;
 
 const MORE_SECTIONS = [
-  { id: "faq_groups", label: "FAQ Page Categories", singular: "FAQ Category" },
   { id: "awards", label: "Awards & Recognition", singular: "Award" },
   { id: "fun_facts", label: "Stats & Counters", singular: "Stat" },
   { id: "process_steps", label: "Work Process Steps", singular: "Step" },
-  { id: "clients", label: "About Page Client Logos", singular: "Client" },
-  { id: "digital_clients", label: "Home Client Logos", singular: "Client" },
-  { id: "digital_services", label: "Digital Home Highlights", singular: "Highlight" },
   { id: "about_skills", label: "About Capabilities", singular: "Capability" },
   { id: "about_values", label: "Company Values", singular: "Value" },
 ] as const;
@@ -37,7 +32,6 @@ const MORE_SECTIONS = [
 const DETAIL_COLLECTION_MAP: Record<string, { collection: string; tabLabel: string }> = {
   services: { collection: "service_details", tabLabel: "Detail Page" },
   projects: { collection: "project_details", tabLabel: "Case Study Page" },
-  team: { collection: "team_profiles", tabLabel: "Profile & Contact" },
   posts: { collection: "article_details", tabLabel: "Full Article" },
 };
 

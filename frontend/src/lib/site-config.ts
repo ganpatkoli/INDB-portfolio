@@ -9,7 +9,7 @@ export const siteConfig: SiteConfig = {
   tagline: "Technology Solutions",
   description:
     "INDB Tech Solutions is an Indore based software company delivering mobile app development, website development, CRM, PMS, SaaS, SEO and digital marketing, IVR, customised dialer and IT staffing services.",
-  url: import.meta.env.VITE_SITE_URL ?? "https://indbtechsolutions.com",
+  url: import.meta.env.VITE_SITE_URL ?? "https://indbtechsolution.com",
   author: "Sifency",
   email: "indbtechsolutions@gmail.com",
   phone: "+91 75971 70766",

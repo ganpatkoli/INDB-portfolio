@@ -1,7 +1,6 @@
 import { Outlet } from "react-router";
 import { JsonLd } from "@/components/seo/json-ld";
 import { organizationLd } from "@/lib/page-seo";
-import { ChromeGate } from "./chrome-gate";
 import { Cursor } from "./cursor";
 import { FloatingContact, WhatsAppButton } from "./floating-contact";
 import { EnquiryPopup } from "./enquiry-popup";
@@ -24,19 +23,19 @@ export function RootLayout() {
       <RevealObserver />
       <Cursor />
       <Preloader />
-      <ChromeGate>
+      <>
         <Header />
-      </ChromeGate>
+      </>
       <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
-      <ChromeGate>
+      <>
         <Footer />
         <ScrollToTop />
         <FloatingContact />
         <WhatsAppButton />
         <EnquiryPopup />
-      </ChromeGate>
+      </>
       <SmoothScroll />
       <RouteAnnouncer />
     </>

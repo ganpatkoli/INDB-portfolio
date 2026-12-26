@@ -2,19 +2,23 @@
 # Unknown addresses get dist/404.html with a real 404 status automatically.
 /digital-agency  /            301
 /contact         /contact-us  301
+/faq             /contact-us  301
+/coming-soon     /            301
+/team            /about       301
+/team/*          /about       301
 
 # One main address. The other domains and www send visitors (and Google) to it with a 301.
-https://indbtechsolution.in/*  https://indbtechsolutions.com/:splat  301!
-http://indbtechsolution.in/*  https://indbtechsolutions.com/:splat  301!
-https://www.indbtechsolution.in/*  https://indbtechsolutions.com/:splat  301!
-http://www.indbtechsolution.in/*  https://indbtechsolutions.com/:splat  301!
-https://indbtechsolution.com/*  https://indbtechsolutions.com/:splat  301!
-http://indbtechsolution.com/*  https://indbtechsolutions.com/:splat  301!
-https://www.indbtechsolution.com/*  https://indbtechsolutions.com/:splat  301!
-http://www.indbtechsolution.com/*  https://indbtechsolutions.com/:splat  301!
-https://indbtechsolutions.in/*  https://indbtechsolutions.com/:splat  301!
-http://indbtechsolutions.in/*  https://indbtechsolutions.com/:splat  301!
-https://www.indbtechsolutions.in/*  https://indbtechsolutions.com/:splat  301!
-http://www.indbtechsolutions.in/*  https://indbtechsolutions.com/:splat  301!
-https://www.indbtechsolutions.com/*  https://indbtechsolutions.com/:splat  301!
-http://www.indbtechsolutions.com/*  https://indbtechsolutions.com/:splat  301!
+https://indbtechsolution.in/*  https://indbtechsolution.com/:splat  301!
+http://indbtechsolution.in/*  https://indbtechsolution.com/:splat  301!
+https://www.indbtechsolution.in/*  https://indbtechsolution.com/:splat  301!
+http://www.indbtechsolution.in/*  https://indbtechsolution.com/:splat  301!
+https://www.indbtechsolution.com/*  https://indbtechsolution.com/:splat  301!
+http://www.indbtechsolution.com/*  https://indbtechsolution.com/:splat  301!
+https://indbtechsolutions.in/*  https://indbtechsolution.com/:splat  301!
+http://indbtechsolutions.in/*  https://indbtechsolution.com/:splat  301!
+https://www.indbtechsolutions.in/*  https://indbtechsolution.com/:splat  301!
+http://www.indbtechsolutions.in/*  https://indbtechsolution.com/:splat  301!
+https://indbtechsolutions.com/*  https://indbtechsolution.com/:splat  301!
+http://indbtechsolutions.com/*  https://indbtechsolution.com/:splat  301!
+https://www.indbtechsolutions.com/*  https://indbtechsolution.com/:splat  301!
+http://www.indbtechsolutions.com/*  https://indbtechsolution.com/:splat  301!

@@ -100,12 +100,3 @@ export const bookingSchema = z.object({
 });
 
 export type BookingInput = z.infer<typeof bookingSchema>;
-
-export const subscribeSchema = z.object({
-  email: z
-    .string()
-    .trim()
-    .min(1, "Please enter your email address.")
-    .max(254, "Email is too long.")
-    .pipe(z.email("Please enter a valid email address.")),
-});

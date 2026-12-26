@@ -32,8 +32,8 @@ export const digitalFeature = {
   text: "Our team brings years of hands-on experience in design, engineering and growth, and a habit of finishing what we start. We stay close to every project from kickoff to launch.",
   buttonLabel: "View Projects",
   buttonHref: "/portfolio",
-  backgroundImage: "/images/background-fixed.webp",
-  thumbnailImage: "/images/video-thumbnail.jpg",
+  backgroundImage: "",
+  thumbnailImage: "",
 };
 
 export const digitalMovingLines = [

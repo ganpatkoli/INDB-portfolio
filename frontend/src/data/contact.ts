@@ -18,7 +18,7 @@ export const liveChat: LiveChat = {
   heading: "Live Chat",
   subheading: "Urgently want to reach us ?",
   text: "We are available 24H, seven days a week. (And I respond within 5 mins!)",
-  avatar: "/images/avatar.png",
+  avatar: "",
   buttonLabel: "Start a Conversation",
 };
 

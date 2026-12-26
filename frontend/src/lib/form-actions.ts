@@ -1,5 +1,4 @@
 import { bookingContent } from "@/data/booking";
-import { comingSoon } from "@/data/coming-soon";
 import { callTypeById, formatMoment, getSlots, zonedTimeToUtc } from "@/lib/booking";
 import {
   emptyBookingValues,
@@ -8,8 +7,7 @@ import {
 } from "@/lib/booking-state";
 import { emptyValues, type ContactField, type ContactState } from "@/lib/contact-state";
 import { submitForm, type FormKind, type SubmitResult } from "@/lib/form-transport";
-import { buildBookingMail, buildContactMail, buildSubscribeMail } from "@/lib/mail-text";
-import type { SubscribeState } from "@/lib/subscribe-state";
+import { buildBookingMail, buildContactMail } from "@/lib/mail-text";
 
 /**
  * The three form actions used with React 19 `useActionState`. Each one checks the spam trap,
@@ -239,63 +237,3 @@ export async function bookCall(
   );
 }
 
-export async function subscribe(
-  _previous: SubscribeState,
-  formData: FormData,
-): Promise<SubscribeState> {
-  const email = readText(formData, "email");
-
-  // Honeypot: bots fill every field. Pretend it worked so they do not retry.
-  if (readText(formData, "website") !== "") {
-    return {
-      status: "success",
-      message: comingSoon.notify.success,
-      emailError: "",
-      email: "",
-    };
-  }
-
-  const { subscribeSchema } = await import("@/lib/schemas");
-  const parsed = subscribeSchema.safeParse({ email });
-  if (!parsed.success) {
-    const emailError =
-      parsed.error.issues[0]?.message ?? "Please enter a valid email address.";
-    return { status: "error", message: emailError, emailError, email };
-  }
-
-  const wait = throttleMinutes("subscribe");
-  if (wait > 0) {
-    return {
-      status: "error",
-      message: `Too many attempts. Please try again in ${wait} minute(s).`,
-      emailError: "",
-      email,
-    };
-  }
-
-  const result = await submitForm(
-    "subscribe",
-    { email: parsed.data.email },
-    buildSubscribeMail(parsed.data.email),
-  );
-
-  if (result.status === "sent") {
-    return {
-      status: "success",
-      message: comingSoon.notify.success,
-      emailError: "",
-      email: "",
-    };
-  }
-  return {
-    status: "error",
-    message:
-      result.status === "rate-limited"
-        ? waitMessage(result)
-        : result.status === "not-configured"
-          ? "The launch list is not connected to an email service yet. Please email us directly."
-          : "We could not save your email. Please try again later or email us directly.",
-    emailError: "",
-    email,
-  };
-}

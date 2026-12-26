@@ -97,19 +97,13 @@ export const ADMIN_COLLECTIONS = [
   "service_details",
   "projects",
   "project_details",
-  "team",
-  "team_profiles",
   "posts",
   "article_details",
   "awards",
   "fun_facts",
   "faqs",
-  "faq_groups",
   "testimonials",
   "process_steps",
-  "clients",
-  "digital_clients",
-  "digital_services",
   "about_skills",
   "about_values",
 ] as const;
@@ -128,7 +122,6 @@ export const ADMIN_SETTING_KEYS = [
   "booking",
   "contact",
   "cta",
-  "coming_soon",
 ] as const;
 
 export async function adminApi<T>(url: string, options?: RequestInit): Promise<T> {

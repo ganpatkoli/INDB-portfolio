@@ -1,10 +1,8 @@
 import {
   getArticleDetail,
-  getFaqGroups,
   getPosts,
   getProjects,
   getServices,
-  getTeam,
 } from "@/lib/content";
 import { offshoreDefaults } from "@/data/landing";
 import { absoluteUrl, type PageHeadInput } from "@/lib/seo";
@@ -15,7 +13,6 @@ import type {
   Post,
   Project,
   Service,
-  TeamMember,
 } from "@/types/content";
 
 /**
@@ -76,34 +73,17 @@ export const seo = {
     keywords:
       "IT staffing company, hire developers India, staff augmentation, dedicated development team, developer jobs Indore, software developer vacancy Indore",
   },
-  team: {
-    title: "Our Team",
-    description:
-      "Meet the designers and developers behind our work, and find out how each of them can help with your next project.",
-    path: "/team",
-  },
   blog: {
     title: "Blog: Tips on Apps, Websites, CRM and SEO",
     description:
       "Articles from INDB Tech Solutions, Indore, on app and website development, CRM, IVR, SEO and digital marketing for growing businesses.",
     path: "/blog",
   },
-  faq: {
-    title: "FAQ",
-    description:
-      "Answers to common questions about our services, process, timelines, pricing and support.",
-    path: "/faq",
-  },
   contactUs: {
     title: "Contact INDB Tech Solutions, Indore",
     description:
       "Talk to INDB Tech Solutions in Indore about your app, website, CRM, IVR or SEO project. Send a message or call us and we will reply within one business day.",
     path: "/contact-us",
-  },
-  comingSoon: {
-    title: "Coming Soon",
-    description: `${siteConfig.name} is getting a new home on the web. Leave your email and we will tell you the day it opens.`,
-    path: "/coming-soon",
   },
   notFound: {
     title: "Page not found",
@@ -181,17 +161,6 @@ export function projectSeo(
     description: `${project.title} (${project.category}): a case study with the project goals, our design system and the final interface.`,
     path: `/portfolio/${project.slug}`,
     image: { url: project.image, width: 409, height: 451, alt: project.title },
-  };
-}
-
-export function memberSeo(
-  member: Pick<TeamMember, "slug" | "name" | "role" | "image">,
-): PageHeadInput {
-  return {
-    title: member.name,
-    description: `${member.name}, ${member.role} at ${siteConfig.name}. Read about their skills, experience and how to get in touch.`,
-    path: `/team/${member.slug}`,
-    image: { url: member.image, width: 311, height: 351, alt: member.name },
   };
 }
 
@@ -338,16 +307,14 @@ export interface SiteRoute {
 }
 
 /**
- * Every page of the site, including one entry per service, project, team member and article.
+ * Every page of the site, including one entry per service, project and article.
  * Used at build time for the per-page HTML, sitemap.xml and robots.txt.
  */
 export async function getSiteRoutes(): Promise<SiteRoute[]> {
-  const [posts, projects, services, team, faqGroups] = await Promise.all([
+  const [posts, projects, services] = await Promise.all([
     getPosts(),
     getProjects(),
     getServices(),
-    getTeam(),
-    getFaqGroups(),
   ]);
   const fixed = (head: PageHeadInput, extra: JsonLdData[] = []): SiteRoute => ({
     head,
@@ -371,17 +338,12 @@ export async function getSiteRoutes(): Promise<SiteRoute[]> {
     fixed(seo.about),
     fixed(seo.services),
     fixed(seo.portfolio),
-    fixed(seo.team),
-    fixed(seo.faq, [faqLd(faqGroups)]),
     fixed(seo.blog),
     fixed(seo.outsource, [faqLd([{ title: "Outsourcing", items: offshoreDefaults.faqs }])]),
     fixed(seo.itStaffing),
     fixed(seo.contactUs),
-    // Reachable and indexable like in the original, but not listed in the sitemap.
-    { head: seo.comingSoon, jsonLd: [], inSitemap: false },
     ...services.map((item) => fixed(serviceSeo(item), [serviceLd(item)])),
     ...projects.map((item) => fixed(projectSeo(item))),
-    ...team.map((item) => fixed(memberSeo(item))),
     ...postRoutes,
   ];
 }

@@ -54,24 +54,6 @@ export const COLLECTION_META: Record<string, CollectionMeta> = {
     slugRequired: true,
     slugHint: "Must match a project slug (or use 'default' as fallback).",
   },
-  team: {
-    id: "team",
-    group: "core",
-    label: "Team Members",
-    whereUsed: "Team page (/team) and team sliders/grids on Home & About.",
-    previewPath: "/team",
-    slugRequired: true,
-    slugHint: "Matches the URL /team/<slug> (e.g. albert-wick).",
-  },
-  team_profiles: {
-    id: "team_profiles",
-    group: "core",
-    label: "Team Member Profiles",
-    whereUsed: "Bio, contact info, and social links on /team/:slug.",
-    previewPath: "/team/albert-wick",
-    slugRequired: true,
-    slugHint: "Must match a team member slug (or use 'default' as fallback).",
-  },
   posts: {
     id: "posts",
     group: "core",
@@ -89,30 +71,6 @@ export const COLLECTION_META: Record<string, CollectionMeta> = {
     previewPath: "/blog",
     slugRequired: true,
     slugHint: "Must match a blog post slug (or use 'default' as fallback).",
-  },
-  digital_services: {
-    id: "digital_services",
-    group: "homes",
-    label: "Digital Agency Highlights",
-    whereUsed: "Service cards on the main Digital Agency Home page (/).",
-    previewPath: "/",
-    slugHint: "Optional unique identifier (e.g. digital-services-1).",
-  },
-  digital_clients: {
-    id: "digital_clients",
-    group: "homes",
-    label: "Digital Agency Client Logos",
-    whereUsed: "Trusted-by logo slider on the main Home page (/).",
-    previewPath: "/",
-    slugHint: "Optional unique identifier (e.g. digital-clients-1).",
-  },
-  clients: {
-    id: "clients",
-    group: "homes",
-    label: "About Page Client Logos",
-    whereUsed: "Client logo section on the About page (/about).",
-    previewPath: "/about",
-    slugHint: "Optional unique identifier (e.g. clients-1).",
   },
   awards: {
     id: "awards",
@@ -170,14 +128,6 @@ export const COLLECTION_META: Record<string, CollectionMeta> = {
     whereUsed: "Frequently Asked Questions accordion on Contact Us (/contact-us).",
     previewPath: "/contact-us",
     slugHint: "Optional unique identifier (e.g. faq-1).",
-  },
-  faq_groups: {
-    id: "faq_groups",
-    group: "trust",
-    label: "FAQ Page Categories",
-    whereUsed: "Categorized FAQ sections on the dedicated FAQ page (/faq).",
-    previewPath: "/faq",
-    slugHint: "Optional unique identifier (e.g. faq-groups-1).",
   },
 };
 
@@ -257,11 +207,6 @@ export const SETTING_META: Record<
       "Banner at the bottom of inner pages. Put *stars* around words to colour them.",
     previewPath: "/services",
   },
-  coming_soon: {
-    label: "Coming Soon Page",
-    description: "Launch countdown date, progress percentage, and waitlist form copy.",
-    previewPath: "/coming-soon",
-  },
 };
 
 export function toSlug(text: string): string {
@@ -291,15 +236,6 @@ export type FieldDef =
       variants: Record<string, { label: string; fields: FieldDef[] }>;
     };
 
-const socialFields: FieldDef[] = [
-  { key: "label", label: "Platform", type: "text", placeholder: "Linkedin" },
-  {
-    key: "href",
-    label: "Profile URL",
-    type: "text",
-    placeholder: "https://linkedin.com",
-  },
-];
 
 const faqItemFields: FieldDef[] = [
   { key: "id", label: "ID", type: "text", placeholder: "faq-1" },
@@ -423,7 +359,7 @@ export const COLLECTION_SCHEMAS: Record<string, FieldDef[]> = {
       key: "image",
       label: "Cover image URL",
       type: "image",
-      placeholder: "/images/portfolio-1.jpg",
+      placeholder: "/images/your-image.jpg",
     },
   ],
   project_details: [
@@ -438,37 +374,6 @@ export const COLLECTION_SCHEMAS: Record<string, FieldDef[]> = {
       ],
     },
     projectBlocksField,
-  ],
-  team: [
-    { key: "name", label: "Full name", type: "text" },
-    { key: "role", label: "Role / Title", type: "text" },
-    {
-      key: "image",
-      label: "Portrait URL",
-      type: "image",
-      placeholder: "/images/member-1.jpg",
-    },
-    { key: "detailImage", label: "Large detail image URL (optional)", type: "image" },
-    {
-      key: "socials",
-      label: "Social links",
-      type: "array",
-      itemLabel: "Social",
-      fields: socialFields,
-    },
-  ],
-  team_profiles: [
-    { key: "bio", label: "Biography", type: "textarea" },
-    { key: "email", label: "Email", type: "text" },
-    { key: "phone", label: "Phone", type: "text" },
-    { key: "address", label: "Address", type: "text" },
-    {
-      key: "socials",
-      label: "Social links",
-      type: "array",
-      itemLabel: "Social",
-      fields: socialFields,
-    },
   ],
   posts: [
     { key: "title", label: "Article title", type: "text" },
@@ -499,16 +404,6 @@ export const COLLECTION_SCHEMAS: Record<string, FieldDef[]> = {
     { key: "lines", label: "Label lines", type: "string-list" },
   ],
   faqs: faqItemFields,
-  faq_groups: [
-    { key: "title", label: "Group title", type: "text" },
-    {
-      key: "items",
-      label: "Questions",
-      type: "array",
-      itemLabel: "Question",
-      fields: faqItemFields,
-    },
-  ],
   testimonials: [
     { key: "name", label: "Client name", type: "text" },
     { key: "role", label: "Role and company (e.g. Owner, Apex Research)", type: "text" },
@@ -520,24 +415,6 @@ export const COLLECTION_SCHEMAS: Record<string, FieldDef[]> = {
     { key: "number", label: "Step number", type: "text", placeholder: "01" },
     { key: "title", label: "Title", type: "text" },
     { key: "text", label: "Description", type: "textarea" },
-  ],
-  clients: [
-    { key: "name", label: "Client name", type: "text" },
-    { key: "image", label: "Logo URL", type: "image" },
-    { key: "width", label: "Width (px)", type: "number" },
-    { key: "height", label: "Height (px)", type: "number" },
-  ],
-  digital_clients: [
-    { key: "name", label: "Client name", type: "text" },
-    { key: "image", label: "Logo URL", type: "image" },
-    { key: "width", label: "Width (px)", type: "number" },
-    { key: "height", label: "Height (px)", type: "number" },
-  ],
-  digital_services: [
-    { key: "title", label: "Title", type: "text" },
-    { key: "text", label: "Description", type: "textarea" },
-    { key: "icon", label: "Icon image URL", type: "image" },
-    { key: "href", label: "Link path", type: "text", placeholder: "/services" },
   ],
   about_skills: [
     { key: "number", label: "Number", type: "text", placeholder: "01" },

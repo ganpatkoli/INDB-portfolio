@@ -11,11 +11,11 @@ Options -MultiViews -Indexes
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # One main address: other domains and www go to https://indbtechsolutions.com with a 301.
-  RewriteCond %{HTTP_HOST} !^indbtechsolutions\.com$ [NC,OR]
+  # One main address: other domains and www go to https://indbtechsolution.com with a 301.
+  RewriteCond %{HTTP_HOST} !^indbtechsolution\.com$ [NC,OR]
   RewriteCond %{HTTPS} off
   RewriteCond %{HTTP_HOST} ^(www\.)?(indbtechsolutions?\.(com|in))$ [NC]
-  RewriteRule ^/*(.*)$ https://indbtechsolutions.com/$1 [R=301,L]
+  RewriteRule ^/*(.*)$ https://indbtechsolution.com/$1 [R=301,L]
 
   # Alternative addresses.
   RewriteRule ^digital-agency/?$ / [R=301,L]
